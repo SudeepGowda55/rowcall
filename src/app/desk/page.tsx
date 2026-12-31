@@ -2,7 +2,6 @@ import { MosaicBand } from "@/site/Mosaic.tsx";
 import { pageMeta } from "@/site/meta.ts";
 import { Desk } from "@/site/desk/Desk.tsx";
 import { Hinge } from "@/site/shell/Hinge.tsx";
-import "@/site/desk/desk.css";
 
 export const metadata = pageMeta({
   title: "Desk",

@@ -4,7 +4,6 @@ import { Mosaic } from "@/site/Mosaic.tsx";
 import { CRASH, EVAL, fmt, HEADLINE, LIMITS } from "@/site/results.ts";
 import { Hinge } from "@/site/shell/Hinge.tsx";
 import { PageLink } from "@/site/shell/PageChange.tsx";
-import "@/site/home/home.css";
 
 export const metadata = pageMeta({
   title: "Row Call · Every row answers",

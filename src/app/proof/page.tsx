@@ -3,7 +3,6 @@ import { Mosaic } from "@/site/Mosaic.tsx";
 import { CrashStrip } from "@/site/proof/CrashStrip.tsx";
 import { CRASH, EVAL, fmt, LIMITS, type EvalSet } from "@/site/results.ts";
 import { Hinge } from "@/site/shell/Hinge.tsx";
-import "@/site/proof/proof.css";
 
 export const metadata = pageMeta({
   title: "Proof",

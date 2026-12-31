@@ -3,7 +3,12 @@ import { Dela_Gothic_One, Gantari, Recursive } from "next/font/google";
 import type { ReactNode } from "react";
 import { OG_IMAGE, SITE_NAME, SITE_URL } from "@/site/config.ts";
 import { Shell } from "@/site/shell/Shell.tsx";
+// All styles load once here: per-page imports made Next preload other pages' CSS whenever their links prefetched.
 import "./globals.css";
+import "@/site/desk/desk.css";
+import "@/site/home/home.css";
+import "@/site/proof/proof.css";
+import "@/site/how/how.css";
 
 // next/font downloads these at build time and serves them from this site; no request goes to Google at runtime.
 const display = Dela_Gothic_One({ weight: "400", subsets: ["latin"], variable: "--font-display", display: "swap" });

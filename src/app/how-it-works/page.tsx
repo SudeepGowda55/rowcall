@@ -3,8 +3,6 @@ import { pageMeta } from "@/site/meta.ts";
 import { Mosaic } from "@/site/Mosaic.tsx";
 import { Hinge } from "@/site/shell/Hinge.tsx";
 import { PageLink } from "@/site/shell/PageChange.tsx";
-import "@/site/proof/proof.css";
-import "@/site/how/how.css";
 
 export const metadata = pageMeta({
   title: "How it works",
