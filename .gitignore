@@ -1,0 +1,9 @@
+.cache/
+node_modules/
+.next/
+.env*
+!.env.example
+next-env.d.ts
+*.tsbuildinfo
+data/samples/
+.DS_Store

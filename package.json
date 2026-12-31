@@ -1,0 +1,45 @@
+{
+  "name": "rowcall",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Loads messy lender account files so that every row is accounted for, even when the format changes or the import dies halfway.",
+  "author": "Sudeep B D",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "dev": "node --disable-warning=ExperimentalWarning scripts/dev.ts",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "gen": "node --disable-warning=ExperimentalWarning scripts/gen.ts",
+    "eval": "node --disable-warning=ExperimentalWarning scripts/eval.ts",
+    "crash": "node --disable-warning=ExperimentalWarning scripts/crash.ts"
+  },
+  "config": {
+    "mongodbMemoryServer": {
+      "downloadDir": "node_modules/.cache/mongodb-memory-server"
+    }
+  },
+  "dependencies": {
+    "csv-parse": "7.0.3",
+    "mongodb": "7.10.1",
+    "next": "16.5.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "read-excel-file": "9.3.35",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.8",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "mongodb-memory-server": "12.1.0",
+    "typescript": "5.9.3",
+    "vite": "8.4.6",
+    "vitest": "5.1.2"
+  }
+}
