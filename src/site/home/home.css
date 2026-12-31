@@ -41,7 +41,7 @@
 
 .sim-label {
   position: absolute;
-  right: 16px;
+  right: max(16px, calc((100vw - 1240px) / 2));
   top: 76px;
   margin: 0;
   max-width: 340px;
@@ -120,10 +120,10 @@
   min-height: 100vh;
   min-height: 100svh;
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   max-width: 1272px;
   margin: 0 auto;
-  padding: 0 16px;
+  padding: 0 16px 56px;
 }
 .chapter-card {
   max-width: 440px;

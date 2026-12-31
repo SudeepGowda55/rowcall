@@ -188,6 +188,18 @@ function letterMask(lines: string[], centreCol: number, topRow: number, lineGap:
   return mask;
 }
 
+/** True if a letter seat is within two seats, so blue cards never sit in front of the headline. */
+function nearLetters(mask: Uint8Array, c: number, r: number): boolean {
+  for (let dc = -2; dc <= 2; dc++) {
+    for (let dr = -2; dr <= 2; dr++) {
+      const cc = c + dc;
+      const rr = r + dr;
+      if (cc >= 0 && cc < COLS && rr >= 0 && rr < ROWS && mask[cc * ROWS + rr]) return true;
+    }
+  }
+  return false;
+}
+
 export interface StandHandle {
   dispose: () => void;
   setActive: (active: boolean) => void;
@@ -197,8 +209,9 @@ export function createStand(canvas: HTMLCanvasElement, options: { reducedMotion:
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false, powerPreference: "high-performance" });
   let dpr = Math.min(1.5, window.devicePixelRatio || 1);
   renderer.setPixelRatio(dpr);
-  renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 0.98;
+  // Neutral keeps the seats' pink pink; ACES bleaches it to coral.
+  renderer.toneMapping = THREE.NeutralToneMapping;
+  renderer.toneMappingExposure = 0.92;
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFShadowMap;
@@ -210,12 +223,12 @@ export function createStand(canvas: HTMLCanvasElement, options: { reducedMotion:
   const pmrem = new THREE.PMREMGenerator(renderer);
   const env = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
   scene.environment = env;
-  scene.environmentIntensity = 0.38;
+  scene.environmentIntensity = 0.3;
 
   const camera = new THREE.PerspectiveCamera(28, 1, 1, 600);
 
   // Light: a warm key from the floodlights behind the camera, a cool rim from the roof, a little sky fill.
-  const key = new THREE.DirectionalLight("#fff3e0", 2.6);
+  const key = new THREE.DirectionalLight("#fff3e0", 2.1);
   key.position.set(-38, 70, 70);
   key.target.position.set(0, 8, -20);
   key.castShadow = true;
@@ -277,10 +290,10 @@ export function createStand(canvas: HTMLCanvasElement, options: { reducedMotion:
       q.setFromAxisAngle(up, pose.yaw + (jitter() - 0.5) * 0.04);
       m.compose(new THREE.Vector3(pose.x, pose.y, pose.z), q, one);
       seats.setMatrixAt(i, m);
-      // Colours are scattered per row (no two neighbours alike); shade them a touch under the roof.
-      color.setHex(SEAT_HEX[colours[r * COLS + c]!]!).convertSRGBToLinear();
+      // Colours are scattered per row, no two neighbours alike.
+      color.setHex(SEAT_HEX[colours[r * COLS + c]!]!);
       seats.setColorAt(i, color);
-      const a = new THREE.Color().setHex(SEAT_HEX[alt[r * COLS + c]!]!).convertSRGBToLinear();
+      const a = new THREE.Color(SEAT_HEX[alt[r * COLS + c]!]!);
       altCol.set([a.r, a.g, a.b], i * 3);
       stripe[i] = c >= 92 && c < 101 ? 1 : 0;
     }
@@ -334,7 +347,7 @@ if (lift < 0.01) transformed *= 0.0;`,
     shader.fragmentShader = shader.fragmentShader
       .replace("#include <common>", "#include <common>\nvarying float vHeld; varying float vGlow; varying float vRoll;")
       .replace("#include <color_fragment>", "#include <color_fragment>\ndiffuseColor.rgb = mix(mix(vec3(1.0), vec3(0.0175, 0.0083, 0.57), vHeld), vec3(1.0, 0.05, 0.25), vRoll * 0.6);")
-      .replace("#include <emissivemap_fragment>", "#include <emissivemap_fragment>\ntotalEmissiveRadiance = diffuseColor.rgb * (0.03 + vGlow * 0.5) * (1.0 - vHeld * 0.8);");
+      .replace("#include <emissivemap_fragment>", "#include <emissivemap_fragment>\ntotalEmissiveRadiance = diffuseColor.rgb * (0.22 + vGlow * 0.35) * (1.0 - vHeld * 0.8);");
   };
   const cardGeo = cardGeometry();
   const cards = new THREE.InstancedMesh(cardGeo, cardMat, SEATS);
@@ -350,7 +363,7 @@ if (lift < 0.01) transformed *= 0.0;`,
       maskL[i] = landscape[i]!;
       maskP[i] = portrait[i]!;
       jit[i] = pick();
-      if (!landscape[i] && !portrait[i] && pick() < 0.008) {
+      if (pick() < 0.008 && !nearLetters(landscape, c, r) && !nearLetters(portrait, c, r)) {
         held[i] = 1;
         heldOrders.push(i);
       }
@@ -383,7 +396,7 @@ if (lift < 0.01) transformed *= 0.0;`,
   const roof = new THREE.Mesh(new THREE.BoxGeometry(110, 0.8, 26), new THREE.MeshStandardMaterial({ color: "#16102a", roughness: 0.7, metalness: 0.3 }));
   roof.position.set(0, roofY, roofZ + 9);
   scene.add(roof);
-  const lampMat = new THREE.MeshStandardMaterial({ color: "#ffffff", emissive: "#fff6e6", emissiveIntensity: 6 });
+  const lampMat = new THREE.MeshStandardMaterial({ color: "#ffffff", emissive: "#fff6e6", emissiveIntensity: 3.2 });
   const lampGeo = new THREE.BoxGeometry(1.6, 0.25, 0.6);
   const lamps = new THREE.InstancedMesh(lampGeo, lampMat, 34);
   for (let i = 0; i < 34; i++) {
@@ -422,7 +435,7 @@ if (lift < 0.01) transformed *= 0.0;`,
   // Post: bloom on the floodlights, the LED board and (softly) the cards, then tone mapping and sRGB.
   const composer = new EffectComposer(renderer);
   composer.addPass(new RenderPass(scene, camera));
-  const bloom = new UnrealBloomPass(new THREE.Vector2(256, 256), 0.5, 0.45, 1.7);
+  const bloom = new UnrealBloomPass(new THREE.Vector2(256, 256), 0.28, 0.3, 1.7);
   composer.addPass(bloom);
   composer.addPass(new OutputPass());
 
@@ -516,7 +529,8 @@ if (lift < 0.01) transformed *= 0.0;`,
     uniforms.uFront.value = front;
     uniforms.uLetters.value = 1 - s;
     // In the story a counted row shows the top of its card; in the hero only the wave and the headline do.
-    uniforms.uCounted.value = 0.26 * s;
+    // At the end the crowd lowers its cards and only the headline stays up.
+    uniforms.uCounted.value = 0.26 * s * (1 - eased.done);
     uniforms.uFreeze.value = plug;
     uniforms.uRoll.value = roll;
     uniforms.uRollFrom.value = front;
@@ -524,8 +538,8 @@ if (lift < 0.01) transformed *= 0.0;`,
     uniforms.uRename.value = eased.rename * s;
     uniforms.uDone.value = THREE.MathUtils.lerp(sim.phase === "done" ? Math.sin(Math.min(1, sim.phaseT / 1.2) * Math.PI) : 0, eased.done, s);
     if (plug < 0.5 && !options.reducedMotion) uniforms.uTime.value += dt;
-    key.intensity = 2.6 - plug * 1.1;
-    lampMat.emissiveIntensity = 6 - plug * 3.5;
+    key.intensity = 2.1 - plug * 0.9;
+    lampMat.emissiveIntensity = 3.2 - plug * 2;
     board.offset.x = (board.offset.x + dt * 0.02 * (1 - plug)) % 1;
 
     const countedSeats = Math.max(0, Math.min(SEATS, Math.floor(front)));
