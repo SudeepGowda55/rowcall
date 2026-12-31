@@ -9,13 +9,8 @@
   },
   "imports": 120,
   "rowsInTargetFiles": 58175,
-  "processesKilled": 106,
-  "importsWithNoKill": [
-    {
-      "index": 32,
-      "plan": "random-time"
-    }
-  ],
+  "processesKilled": 107,
+  "importsWithNoKill": [],
   "staleWorkers": {
     "overtaken": 26,
     "writesRefused": 26
@@ -47,7 +42,7 @@
     },
     "random-time": {
       "imports": 13,
-      "kills": 12
+      "kills": 13
     },
     "stale-worker-before-commit": {
       "imports": 13,
@@ -62,7 +57,7 @@
       "kills": 26
     }
   },
-  "seconds": 269.7,
+  "seconds": 279.7,
   "results": [
     {
       "index": 0,
@@ -453,7 +448,7 @@
       "plan": "random-time",
       "lender": "cedar",
       "rows": 241,
-      "kills": 0,
+      "kills": 1,
       "staleWorkerRefused": null,
       "rowsLost": 0,
       "rowsDoubled": 0,
