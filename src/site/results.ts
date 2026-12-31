@@ -6,6 +6,8 @@ import evalResults from "../../data/eval.json";
  * `npm run eval` and `npm run crash`, then build again, and the pages follow.
  */
 export const EVAL = evalResults;
+/** The summary fields of one eval set (main or held-out), without the per-file details. */
+export type EvalSet = Pick<typeof evalResults.main, "seed" | "variants" | "columns" | "columnsWithNoHistory" | "rows" | "changes">;
 export const CRASH = crash;
 
 const n = (value: number) => value.toLocaleString("en-US");
