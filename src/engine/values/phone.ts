@@ -30,7 +30,8 @@ export function parsePhone(raw: string): PhoneResult {
     if (mantissa.length < exponent + 1) {
       return {
         ok: false,
-        reason: `Excel turned this phone into ${s} and the last digits are gone, so it cannot be repaired`,
+        // The value itself is not repeated here: reasons are shown to people, and phones are masked.
+        reason: "Excel turned this phone into a rounded number and the last digits are gone, so it cannot be repaired",
       };
     }
     s = mantissa.padEnd(exponent + 1, "0");

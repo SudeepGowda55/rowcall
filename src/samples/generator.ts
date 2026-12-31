@@ -431,11 +431,13 @@ function baseRng(seed: number, lender: LenderSlug): Rng {
 }
 
 /** The lender's first file: the house format, with the usual planted faults. */
-export function generateBaseFile(lender: LenderSlug, seed: number): GeneratedFile {
+export function generateBaseFile(lender: LenderSlug, seed: number, count?: number): GeneratedFile {
   const rng = baseRng(seed, lender);
-  const accounts = firstMonth(rng, lender, rng.int(150, 320));
+  const n = rng.int(150, 320);
+  const accounts = firstMonth(rng, lender, count ?? n);
   const layout = houseLayout(lender);
-  return build(`${lender}-month1`, lender, "base", "The lender's usual file.", accounts, layout, rng.fork(1), [], [], "load");
+  const name = count ? `${lender}-month1-${count}` : `${lender}-month1`;
+  return build(name, lender, "base", "The lender's usual file.", accounts, layout, rng.fork(1), [], [], "load");
 }
 
 /** The next month's file with one variant applied. */

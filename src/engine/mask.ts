@@ -68,3 +68,14 @@ export function maskSample(value: string, field?: Field | null): string {
   if (/^[\p{L}'.\-]+(\s+[\p{L}'.\-]+){1,4}$/u.test(v) && !CATEGORY_WORDS.test(v)) return maskName(v);
   return v;
 }
+
+/** Masks a raw cell from a personal column but keeps its shape, so "9.71501E+11" still reads as an Excel number. */
+export function maskRawCell(field: Field, raw: string): string {
+  const v = raw.trim();
+  if (v === "") return raw;
+  const sci = /^(\d)\.(\d+)(e\+?\d+)$/i.exec(v);
+  if (sci) return `${sci[1]}.${sci[2]!.slice(0, 2)}${"*".repeat(Math.max(sci[2]!.length - 2, 1))}${sci[3]}`;
+  if (field === "borrowerName") return maskName(v);
+  if (/\d/.test(v) && v.replace(/\D/g, "").length >= 6) return field === "nationalId" ? maskId(v) : maskPhone(v);
+  return maskGeneric(v);
+}
