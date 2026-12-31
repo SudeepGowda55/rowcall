@@ -1,9 +1,17 @@
-export default function Home() {
+import { Mosaic } from "@/site/Mosaic.tsx";
+import { Hinge } from "@/site/shell/Hinge.tsx";
+
+export default function Page() {
   return (
-    <main>
-      <h1>Row Call</h1>
-      <p>Unofficial demo by Sudeep B D. Not affiliated with ClearGrid.</p>
-      <p>All data is synthetic. The pages are still being built; the API under /api works.</p>
-    </main>
+    <>
+      <Mosaic />
+      <section style={{ padding: "120px 16px 40px", maxWidth: 1240, margin: "0 auto" }}>
+        <div className="card" style={{ padding: 32 }}>
+          <Hinge as="h1" text="Story" />
+          <p>Placeholder for /.</p>
+          <div style={{ height: 900 }} />
+        </div>
+      </section>
+    </>
   );
 }
