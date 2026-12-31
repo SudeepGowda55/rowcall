@@ -97,6 +97,7 @@ export function presentOutcome(o: OutcomeDoc) {
     outcome: o.outcome,
     accountRef: o.accountRef,
     outstanding: money(o.amountFils),
+    fileOutstanding: money(o.fileAmountFils ?? null),
     reason: o.reason,
     problems: o.problems.map((p) => ({
       field: p.field,

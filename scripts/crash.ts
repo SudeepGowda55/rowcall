@@ -231,7 +231,7 @@ async function oneImport(index: number, rng: Rng): Promise<ImportResult> {
   let balancesDifferent = 0;
   for (const [ref, doc] of a.accounts) if (b.accounts.get(ref) !== doc) balancesDifferent += 1;
   const other: string[] = [];
-  const outcomeKey = (o: (typeof a.outcomes)[number]) => `${o.rowNumber}|${o.outcome}|${o.amountFils}|${o.reason}|${o.accountRef}`;
+  const outcomeKey = (o: (typeof a.outcomes)[number]) => `${o.rowNumber}|${o.outcome}|${o.amountFils}|${o.fileAmountFils}|${o.reason}|${o.accountRef}`;
   const outcomesA = a.outcomes.map(outcomeKey).join("\n");
   const outcomesB = b.outcomes.map(outcomeKey).join("\n");
   if (outcomesA !== outcomesB) other.push("row outcomes differ");

@@ -94,12 +94,21 @@ export interface ReconcileResult {
     accountedFor: number;
     difference: number;
   };
+  /** fileTotal = loaded + heldBack + duplicates - corrections, to the fils; difference is what is left over. */
   money: {
     source: FileTotal["source"];
     fileTotal: number;
     loaded: number;
     heldBack: number;
     duplicates: number;
+    /**
+     * How far people's fixes moved the total away from what the file said. A fixed amount whose cell could
+     * not be read counts in full when the total was summed from the rows (the sum never had it), and not at
+     * all when the total was stated by a trailer row or the lender's API (the stated total already had it).
+     */
+    corrections: number;
+    /** Fixed rows whose amount counts as a correction (a non-zero one). */
+    correctedRows: number;
     difference: number;
     heldWithoutAmount: number;
   };
@@ -177,8 +186,13 @@ export interface OutcomeDoc extends Scoped {
   seq: number;
   outcome: Outcome;
   accountRef: string | null;
-  /** Outstanding balance of the row in fils, when it could be read. */
+  /**
+   * Outstanding balance of the row in fils as it stands: what was loaded, or what the file said for a held-back
+   * row. A person's fix changes it. Null while it cannot be read.
+   */
   amountFils: number | null;
+  /** Outstanding balance as the file wrote it, in fils; null when the cell could not be read. A fix never changes it. */
+  fileAmountFils: number | null;
   reason: string | null;
   problems: Problem[];
   repairs: Repair[];

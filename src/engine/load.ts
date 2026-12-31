@@ -409,6 +409,7 @@ async function processBatch(ctx: Ctx, run: RunDoc, batchNumber: number): Promise
           outcome,
           accountRef: decision.check.ok ? decision.check.account.accountRef : decision.check.accountRef,
           amountFils: amount,
+          fileAmountFils: amount,
           reason: outcome === "held" || outcome === "duplicate" ? decision.reason : null,
           problems: decision.check.ok ? [] : decision.check.problems,
           repairs: decision.check.repairs,
