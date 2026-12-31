@@ -5,9 +5,9 @@ import { WorkspaceFull } from "./errors.ts";
 /**
  * How much one visitor's workspace may hold, so a shared demo database stays small. Files and rows of
  * every run that was not rejected count; a rejected file loaded nothing and frees its place.
- * Every prepared sample for a lender, plus its API pull, fits with room to spare.
+ * Every prepared sample for all three lenders, plus each lender's API pull, fits in one workspace.
  */
-export const WORKSPACE_LIMITS = { files: 25, rows: 40_000 } as const;
+export const WORKSPACE_LIMITS = { files: 40, rows: 40_000 } as const;
 
 const count = (n: number) => n.toLocaleString("en-US");
 

@@ -161,27 +161,30 @@ describe("workspace limits", () => {
     expect(res.status).toBe(409);
     const body = await res.json();
     expect(body.error.code).toBe("workspace_full");
-    expect(body.error.message).toMatch(/^This workspace already holds 25 files\b.*\.$/);
+    expect(body.error.message).toMatch(new RegExp(`^This workspace already holds ${WORKSPACE_LIMITS.files} files\\b.*\\.$`));
   });
 
-  it("fits every prepared sample for a lender, and its API pull, in one workspace", async () => {
-    const ip = "192.0.2.60";
-    const first = await catalogRoute.GET(request("/api/samples", { ip, method: "GET" }));
+  it("fits every prepared sample for every lender, and each lender's API pull, in one workspace", async () => {
+    const first = await catalogRoute.GET(request("/api/samples", { ip: "192.0.2.60", method: "GET" }));
     const cookie = cookieOf(first)!;
-    for (const sample of SAMPLES) {
-      const res = await samplesRoute.POST(request("/x", { ip, cookie, body: { sample: sample.id } }), params({ lender: "cedar" }));
-      expect(res.status, `${sample.id}: ${JSON.stringify(await res.clone().json())}`).toBe(201);
+    for (const [n, lender] of (["alder", "birch", "cedar"] as const).entries()) {
+      // One address per lender keeps this under the per-IP upload limit, which is a separate rule from the workspace's room.
+      const ip = `192.0.2.${61 + n}`;
+      for (const sample of SAMPLES) {
+        const res = await samplesRoute.POST(request("/x", { ip, cookie, body: { sample: sample.id } }), params({ lender }));
+        expect(res.status, `${lender} ${sample.id}: ${JSON.stringify(await res.clone().json())}`).toBe(201);
+      }
+      const started = await pullsRoute.POST(request("/x", { ip, cookie, body: {} }), params({ lender }));
+      expect(started.status).toBe(201);
+      const pullId = (await started.json()).pull.id as string;
+      let run: unknown = null;
+      for (let i = 0; i < 20 && !run; i++) {
+        const res = await pullAdvanceRoute.POST(request("/x", { ip, cookie, body: { flaky: 0 } }), params({ pullId }));
+        expect(res.status).toBe(200);
+        run = (await res.json()).run;
+      }
+      expect(run).not.toBeNull();
     }
-    const started = await pullsRoute.POST(request("/x", { ip, cookie, body: {} }), params({ lender: "cedar" }));
-    expect(started.status).toBe(201);
-    const pullId = (await started.json()).pull.id as string;
-    let run: unknown = null;
-    for (let i = 0; i < 20 && !run; i++) {
-      const res = await pullAdvanceRoute.POST(request("/x", { ip, cookie, body: { flaky: 0 } }), params({ pullId }));
-      expect(res.status).toBe(200);
-      run = (await res.json()).run;
-    }
-    expect(run).not.toBeNull();
 
     const [used] = await collections(t.db)
       .runs.aggregate<{ files: number; rows: number }>([
@@ -189,8 +192,8 @@ describe("workspace limits", () => {
         { $group: { _id: null, files: { $sum: 1 }, rows: { $sum: "$totalRows" } } },
       ])
       .toArray();
-    expect(used!.files).toBe(SAMPLES.length + 1);
+    expect(used!.files).toBe(3 * (SAMPLES.length + 1));
     expect(used!.files).toBeLessThanOrEqual(WORKSPACE_LIMITS.files);
     expect(used!.rows).toBeLessThanOrEqual(WORKSPACE_LIMITS.rows);
-  });
+  }, 120_000);
 });
