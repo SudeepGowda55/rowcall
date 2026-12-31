@@ -1,0 +1,3308 @@
+{
+  "about": "Engine scored against the generator's answer key. 'main' and 'heldOut' use different seeds; heldOut also renames columns with header names from a pool only it uses. Columns sent to a person are answered from the key before rows and changes are scored. Rows are not scored for files whose right decision is to reject them.",
+  "command": "npm run eval",
+  "main": {
+    "seed": 20260101,
+    "variants": 63,
+    "columns": {
+      "columns": 757,
+      "correct": 752,
+      "wrong": 0,
+      "toPerson": 5
+    },
+    "columnsWithNoHistory": {
+      "columns": 793,
+      "correct": 776,
+      "wrong": 1,
+      "toPerson": 16
+    },
+    "rows": {
+      "plantedBad": 773,
+      "caught": 773,
+      "missed": 0,
+      "goodRows": 12838,
+      "wronglyHeld": 0,
+      "duplicatesPlanted": 85,
+      "duplicatesCounted": 85,
+      "repairsPlanted": 493,
+      "repairsLoaded": 493
+    },
+    "changes": {
+      "riskyPlanted": 18,
+      "riskyStopped": 18,
+      "riskyStoppedForTheRightReason": 18,
+      "riskyMissed": 0,
+      "safePlanted": 45,
+      "safeLetThrough": 45,
+      "safeWronglyStopped": 0,
+      "safeChangesRecorded": 40,
+      "safeChangesExpected": 40
+    },
+    "misses": [],
+    "files": [
+      {
+        "file": "alder-clean.csv",
+        "variant": "clean",
+        "expected": {
+          "risky": [],
+          "safe": [],
+          "decision": "load"
+        },
+        "engine": {
+          "stoppedFor": [],
+          "recorded": [],
+          "sentToPerson": []
+        },
+        "rows": {
+          "bad": 14,
+          "caught": 14,
+          "missed": 0,
+          "good": 263,
+          "wronglyHeld": 0
+        }
+      },
+      {
+        "file": "alder-reordered.csv",
+        "variant": "reordered",
+        "expected": {
+          "risky": [],
+          "safe": [
+            "columns_reordered"
+          ],
+          "decision": "load"
+        },
+        "engine": {
+          "stoppedFor": [],
+          "recorded": [
+            "columns_reordered"
+          ],
+          "sentToPerson": []
+        },
+        "rows": {
+          "bad": 12,
+          "caught": 12,
+          "missed": 0,
+          "good": 246,
+          "wronglyHeld": 0
+        }
+      },
+      {
+        "file": "alder-renamed.csv",
+        "variant": "renamed",
+        "expected": {
+          "risky": [],
+          "safe": [
+            "header_renamed"
+          ],
+          "decision": "load"
+        },
+        "engine": {
+          "stoppedFor": [],
+          "recorded": [
+            "header_renamed",
+            "header_renamed",
+            "header_renamed"
+          ],
+          "sentToPerson": []
+        },
+        "rows": {
+          "bad": 14,
+          "caught": 14,
+          "missed": 0,
+          "good": 253,
+          "wronglyHeld": 0
+        }
+      },
+      {
+        "file": "alder-renamed-opaque.csv",
+        "variant": "renamed-opaque",
+        "expected": {
+          "risky": [],
+          "safe": [
+            "header_renamed"
+          ],
+          "decision": "load"
+        },
+        "engine": {
+          "stoppedFor": [],
+          "recorded": [
+            "header_renamed"
+          ],
+          "sentToPerson": []
+        },
+        "rows": {
+          "bad": 16,
+          "caught": 16,
+          "missed": 0,
+          "good": 277,
+          "wronglyHeld": 0
+        }
+      },
+      {
+        "file": "alder-extra-column.csv",
+        "variant": "extra-column",
+        "expected": {
+          "risky": [],
+          "safe": [
+            "column_added"
+          ],
+          "decision": "load"
+        },
+        "engine": {
+          "stoppedFor": [],
+          "recorded": [
+            "column_added"
+          ],
+          "sentToPerson": []
+        },
+        "rows": {
+          "bad": 14,
+          "caught": 14,
+          "missed": 0,
+          "good": 262,
+          "wronglyHeld": 0
+        }
+      },
+      {
+        "file": "alder-delimiter.csv",
+        "variant": "delimiter",
+        "expected": {
+          "risky": [],
+          "safe": [
+            "delimiter_changed"
+          ],
+          "decision": "load"
+        },
+        "engine": {
+          "stoppedFor": [],
+          "recorded": [
+            "delimiter_changed"
+          ],
+          "sentToPerson": []
+        },
+        "rows": {
+          "bad": 12,
+          "caught": 12,
+          "missed": 0,
+          "good": 271,
+          "wronglyHeld": 0
+        }
+      },
+      {
+        "file": "alder-arabic-headers.csv",
+        "variant": "arabic-headers",
+        "expected": {
+          "risky": [],
+          "safe": [
+            "header_renamed"
+          ],
+          "decision": "load"
+        },
+        "engine": {
+          "stoppedFor": [],
+          "recorded": [
+            "header_renamed",
+            "header_renamed",
+            "header_renamed",
+            "header_renamed",
+            "header_renamed",
+            "header_renamed",
+            "header_renamed",
+            "header_renamed",
+            "header_renamed",
+            "header_renamed",
+            "header_renamed",
+            "header_renamed"
+          ],
+          "sentToPerson": []
+        },
+        "rows": {
+          "bad": 14,
+          "caught": 14,
+          "missed": 0,
+          "good": 256,
+          "wronglyHeld": 0
+        }
+      },
+      {
+        "file": "alder-title-rows.csv",
+        "variant": "title-rows",
+        "expected": {
+          "risky": [],
+          "safe": [],
+          "decision": "load"
+        },
+        "engine": {
+          "stoppedFor": [],
+          "recorded": [],
+          "sentToPerson": []
+        },
+        "rows": {
+          "bad": 13,
+          "caught": 13,
+          "missed": 0,
+          "good": 262,
+          "wronglyHeld": 0
+        }
+      },
+      {
+        "file": "alder-totals-row.csv",
+        "variant": "totals-row",
+        "expected": {
+          "risky": [],
+          "safe": [],
+          "decision": "load"
+        },
+        "engine": {
+          "stoppedFor": [],
+          "recorded": [],
+          "sentToPerson": []
+        },
+        "rows": {
+          "bad": 14,
+          "caught": 14,
+          "missed": 0,
+          "good": 265,
+          "wronglyHeld": 0
+        }
+      },
+      {
+        "file": "alder-windows-1256.csv",
+        "variant": "windows-1256",
+        "expected": {
+          "risky": [],
+          "safe": [
+            "encoding_changed",
+            "header_renamed"
+          ],
+          "decision": "load"
+        },
+        "engine": {
+          "stoppedFor": [],
+          "recorded": [
+            "header_renamed",
+            "header_renamed",
+            "header_renamed",
+            "header_renamed",
+            "header_renamed",
+            "header_renamed",
+            "header_renamed",
+            "header_renamed",
+            "header_renamed",
+            "header_renamed",
+            "header_renamed",
+            "header_renamed",
+            "encoding_changed"
+          ],
+          "sentToPerson": [
+            "عدد أيام التأخر"
+          ]
+        },
+        "rows": {
+          "bad": 13,
+          "caught": 13,
+          "missed": 0,
+          "good": 269,
+          "wronglyHeld": 0
+        }
+      },
+      {
+        "file": "alder-bom.csv",
+        "variant": "bom",
+        "expected": {
+          "risky": [],
+          "safe": [],
+          "decision": "load"
+        },
+        "engine": {
+          "stoppedFor": [],
+          "recorded": [],
+          "sentToPerson": []
+        },
+        "rows": {
+          "bad": 16,
+          "caught": 16,
+          "missed": 0,
+          "good": 249,
+          "wronglyHeld": 0
+        }
+      },
+      {
+        "file": "alder-combo.csv",
+        "variant": "combo",
+        "expected": {
+          "risky": [],
+          "safe": [
+            "columns_reordered",
+            "header_renamed",
+            "column_added"
+          ],
+          "decision": "load"
+        },
+        "engine": {
+          "stoppedFor": [],
+          "recorded": [
+            "columns_reordered",
+            "header_renamed",
+            "header_renamed",
+            "column_added"
+          ],
+          "sentToPerson": []
+        },
+        "rows": {
+          "bad": 12,
+          "caught": 12,
+          "missed": 0,
+          "good": 284,
+          "wronglyHeld": 0
+        }
+      },
+      {
+        "file": "alder-optional-dropped.csv",
+        "variant": "optional-dropped",
+        "expected": {
+          "risky": [],
+          "safe": [
+            "column_removed"
+          ],
+          "decision": "load"
+        },
+        "engine": {
+          "stoppedFor": [],
+          "recorded": [
+            "column_removed"
+          ],
+          "sentToPerson": []
+        },
+        "rows": {
+          "bad": 13,
+          "caught": 13,
+          "missed": 0,
+          "good": 259,
+          "wronglyHeld": 0
+        }
+      },
+      {
+        "file": "alder-api-pages.json",
+        "variant": "api-pages",
+        "expected": {
+          "risky": [],
+          "safe": [
+            "file_type_changed"
+          ],
+          "decision": "load"
+        },
+        "engine": {
+          "stoppedFor": [],
+          "recorded": [
+            "header_renamed",
+            "header_renamed",
+            "header_renamed",
+            "header_renamed",
+            "header_renamed",
+            "header_renamed",
+            "file_type_changed"
+          ],
+          "sentToPerson": []
+        },
+        "rows": {
+          "bad": 11,
+          "caught": 11,
+          "missed": 0,
+          "good": 261,
+          "wronglyHeld": 0
+        }
+      },
+      {
+        "file": "alder-dates-as-text.csv",
+        "variant": "dates-as-text",
+        "expected": {
+          "risky": [],
+          "safe": [],
+          "decision": "load"
+        },
+        "engine": {
+          "stoppedFor": [],
+          "recorded": [],
+          "sentToPerson": []
+        },
+        "rows": {
+          "bad": 14,
+          "caught": 14,
+          "missed": 0,
+          "good": 280,
+          "wronglyHeld": 0
+        }
+      },
+      {
+        "file": "alder-required-dropped.csv",
+        "variant": "required-dropped",
+        "expected": {
+          "risky": [
+            "required_missing"
+          ],
+          "safe": [],
+          "decision": "reject"
+        },
+        "engine": {
+          "stoppedFor": [
+            "required_missing"
+          ],
+          "recorded": [],
+          "sentToPerson": []
+        },
+        "rows": null
+      },
+      {
+        "file": "alder-unit-fils.csv",
+        "variant": "unit-fils",
+        "expected": {
+          "risky": [
+            "amount_scale"
+          ],
+          "safe": [],
+          "decision": "convert"
+        },
+        "engine": {
+          "stoppedFor": [
+            "amount_scale"
+          ],
+          "recorded": [],
+          "sentToPerson": []
+        },
+        "rows": {
+          "bad": 15,
+          "caught": 15,
+          "missed": 0,
+          "good": 245,
+          "wronglyHeld": 0
+        }
+      },
+      {
+        "file": "alder-date-swap.csv",
+        "variant": "date-swap",
+        "expected": {
+          "risky": [
+            "date_order"
+          ],
+          "safe": [],
+          "decision": "convert"
+        },
+        "engine": {
+          "stoppedFor": [
+            "date_order"
+          ],
+          "recorded": [],
+          "sentToPerson": []
+        },
+        "rows": {
+          "bad": 13,
+          "caught": 13,
+          "missed": 0,
+          "good": 244,
+          "wronglyHeld": 0
+        }
+      },
+      {
+        "file": "alder-payment-sign.csv",
+        "variant": "payment-sign",
+        "expected": {
+          "risky": [
+            "payment_sign"
+          ],
+          "safe": [],
+          "decision": "convert"
+        },
+        "engine": {
+          "stoppedFor": [
+            "payment_sign"
+          ],
+          "recorded": [],
+          "sentToPerson": []
+        },
+        "rows": {
+          "bad": 16,
+          "caught": 16,
+          "missed": 0,
+          "good": 276,
+          "wronglyHeld": 0
+        }
+      },
+      {
+        "file": "alder-row-drop.csv",
+        "variant": "row-drop",
+        "expected": {
+          "risky": [
+            "row_count_drop"
+          ],
+          "safe": [],
+          "decision": "accept"
+        },
+        "engine": {
+          "stoppedFor": [
+            "row_count_drop"
+          ],
+          "recorded": [],
+          "sentToPerson": []
+        },
+        "rows": {
+          "bad": 12,
+          "caught": 12,
+          "missed": 0,
+          "good": 72,
+          "wronglyHeld": 0
+        }
+      },
+      {
+        "file": "alder-outstanding-inflated.csv",
+        "variant": "outstanding-inflated",
+        "expected": {
+          "risky": [
+            "outstanding_jump"
+          ],
+          "safe": [],
+          "decision": "reject"
+        },
+        "engine": {
+          "stoppedFor": [
+            "outstanding_jump"
+          ],
+          "recorded": [],
+          "sentToPerson": []
+        },
+        "rows": null
+      },
+      {
+        "file": "birch-clean.xlsx",
+        "variant": "clean",
+        "expected": {
+          "risky": [],
+          "safe": [],
+          "decision": "load"
+        },
+        "engine": {
+          "stoppedFor": [],
+          "recorded": [],
+          "sentToPerson": []
+        },
+        "rows": {
+          "bad": 15,
+          "caught": 15,
+          "missed": 0,
+          "good": 237,
+          "wronglyHeld": 0
+        }
+      },
+      {
+        "file": "birch-reordered.xlsx",
+        "variant": "reordered",
+        "expected": {
+          "risky": [],
+          "safe": [
+            "columns_reordered"
+          ],
+          "decision": "load"
+        },
+        "engine": {
+          "stoppedFor": [],
+          "recorded": [
+            "columns_reordered"
+          ],
+          "sentToPerson": []
+        },
+        "rows": {
+          "bad": 14,
+          "caught": 14,
+          "missed": 0,
+          "good": 219,
+          "wronglyHeld": 0
+        }
+      },
+      {
+        "file": "birch-renamed.xlsx",
+        "variant": "renamed",
+        "expected": {
+          "risky": [],
+          "safe": [
+            "header_renamed"
+          ],
+          "decision": "load"
+        },
+        "engine": {
+          "stoppedFor": [],
+          "recorded": [
+            "header_renamed",
+            "header_renamed"
+          ],
+          "sentToPerson": []
+        },
+        "rows": {
+          "bad": 16,
+          "caught": 16,
+          "missed": 0,
+          "good": 220,
+          "wronglyHeld": 0
+        }
+      },
+      {
+        "file": "birch-renamed-opaque.xlsx",
+        "variant": "renamed-opaque",
+        "expected": {
+          "risky": [],
+          "safe": [
+            "header_renamed"
+          ],
+          "decision": "load"
+        },
+        "engine": {
+          "stoppedFor": [],
+          "recorded": [
+            "header_renamed"
+          ],
+          "sentToPerson": [
+            "COL_H"
+          ]
+        },
+        "rows": {
+          "bad": 14,
+          "caught": 14,
+          "missed": 0,
+          "good": 225,
+          "wronglyHeld": 0
+        }
+      },
+      {
+        "file": "birch-extra-column.xlsx",
+        "variant": "extra-column",
+        "expected": {
+          "risky": [],
+          "safe": [
+            "column_added"
+          ],
+          "decision": "load"
+        },
+        "engine": {
+          "stoppedFor": [],
+          "recorded": [
+            "column_added",
+            "column_added"
+          ],
+          "sentToPerson": []
+        },
+        "rows": {
+          "bad": 12,
+          "caught": 12,
+          "missed": 0,
+          "good": 226,
+          "wronglyHeld": 0
+        }
+      },
+      {
+        "file": "birch-delimiter.csv",
+        "variant": "delimiter",
+        "expected": {
+          "risky": [],
+          "safe": [
+            "file_type_changed"
+          ],
+          "decision": "load"
+        },
+        "engine": {
+          "stoppedFor": [],
+          "recorded": [
+            "file_type_changed"
+          ],
+          "sentToPerson": []
+        },
+        "rows": {
+          "bad": 14,
+          "caught": 14,
+          "missed": 0,
+          "good": 222,
+          "wronglyHeld": 0
+        }
+      },
+      {
+        "file": "birch-arabic-headers.xlsx",
+        "variant": "arabic-headers",
+        "expected": {
+          "risky": [],
+          "safe": [
+            "header_renamed"
+          ],
+          "decision": "load"
+        },
+        "engine": {
+          "stoppedFor": [],
+          "recorded": [
+            "header_renamed",
+            "header_renamed",
+            "header_renamed",
+            "header_renamed",
+            "header_renamed",
+            "header_renamed",
+            "header_renamed",
+            "header_renamed",
+            "header_renamed",
+            "header_renamed",
+            "header_renamed",
+            "header_renamed"
+          ],
+          "sentToPerson": []
+        },
+        "rows": {
+          "bad": 13,
+          "caught": 13,
+          "missed": 0,
+          "good": 238,
+          "wronglyHeld": 0
+        }
+      },
+      {
+        "file": "birch-title-rows.xlsx",
+        "variant": "title-rows",
+        "expected": {
+          "risky": [],
+          "safe": [],
+          "decision": "load"
+        },
+        "engine": {
+          "stoppedFor": [],
+          "recorded": [],
+          "sentToPerson": []
+        },
+        "rows": {
+          "bad": 12,
+          "caught": 12,
+          "missed": 0,
+          "good": 220,
+          "wronglyHeld": 0
+        }
+      },
+      {
+        "file": "birch-totals-row.xlsx",
+        "variant": "totals-row",
+        "expected": {
+          "risky": [],
+          "safe": [],
+          "decision": "load"
+        },
+        "engine": {
+          "stoppedFor": [],
+          "recorded": [],
+          "sentToPerson": []
+        },
+        "rows": {
+          "bad": 15,
+          "caught": 15,
+          "missed": 0,
+          "good": 222,
+          "wronglyHeld": 0
+        }
+      },
+      {
+        "file": "birch-windows-1256.csv",
+        "variant": "windows-1256",
+        "expected": {
+          "risky": [],
+          "safe": [
+            "header_renamed",
+            "file_type_changed"
+          ],
+          "decision": "load"
+        },
+        "engine": {
+          "stoppedFor": [],
+          "recorded": [
+            "header_renamed",
+            "header_renamed",
+            "header_renamed",
+            "header_renamed",
+            "header_renamed",
+            "header_renamed",
+            "header_renamed",
+            "header_renamed",
+            "header_renamed",
+            "header_renamed",
+            "header_renamed",
+            "header_renamed",
+            "file_type_changed"
+          ],
+          "sentToPerson": []
+        },
+        "rows": {
+          "bad": 11,
+          "caught": 11,
+          "missed": 0,
+          "good": 216,
+          "wronglyHeld": 0
+        }
+      },
+      {
+        "file": "birch-bom.csv",
+        "variant": "bom",
+        "expected": {
+          "risky": [],
+          "safe": [
+            "file_type_changed"
+          ],
+          "decision": "load"
+        },
+        "engine": {
+          "stoppedFor": [],
+          "recorded": [
+            "file_type_changed"
+          ],
+          "sentToPerson": []
+        },
+        "rows": {
+          "bad": 16,
+          "caught": 16,
+          "missed": 0,
+          "good": 218,
+          "wronglyHeld": 0
+        }
+      },
+      {
+        "file": "birch-combo.xlsx",
+        "variant": "combo",
+        "expected": {
+          "risky": [],
+          "safe": [
+            "columns_reordered",
+            "header_renamed",
+            "column_added"
+          ],
+          "decision": "load"
+        },
+        "engine": {
+          "stoppedFor": [],
+          "recorded": [
+            "columns_reordered",
+            "header_renamed",
+            "header_renamed",
+            "column_added"
+          ],
+          "sentToPerson": []
+        },
+        "rows": {
+          "bad": 11,
+          "caught": 11,
+          "missed": 0,
+          "good": 216,
+          "wronglyHeld": 0
+        }
+      },
+      {
+        "file": "birch-optional-dropped.xlsx",
+        "variant": "optional-dropped",
+        "expected": {
+          "risky": [],
+          "safe": [
+            "column_removed"
+          ],
+          "decision": "load"
+        },
+        "engine": {
+          "stoppedFor": [],
+          "recorded": [
+            "column_removed"
+          ],
+          "sentToPerson": []
+        },
+        "rows": {
+          "bad": 14,
+          "caught": 14,
+          "missed": 0,
+          "good": 225,
+          "wronglyHeld": 0
+        }
+      },
+      {
+        "file": "birch-api-pages.json",
+        "variant": "api-pages",
+        "expected": {
+          "risky": [],
+          "safe": [
+            "file_type_changed"
+          ],
+          "decision": "load"
+        },
+        "engine": {
+          "stoppedFor": [],
+          "recorded": [
+            "header_renamed",
+            "header_renamed",
+            "header_renamed",
+            "header_renamed",
+            "header_renamed",
+            "header_renamed",
+            "header_renamed",
+            "header_renamed",
+            "header_renamed",
+            "header_renamed",
+            "header_renamed",
+            "file_type_changed"
+          ],
+          "sentToPerson": []
+        },
+        "rows": {
+          "bad": 13,
+          "caught": 13,
+          "missed": 0,
+          "good": 228,
+          "wronglyHeld": 0
+        }
+      },
+      {
+        "file": "birch-dates-as-text.xlsx",
+        "variant": "dates-as-text",
+        "expected": {
+          "risky": [],
+          "safe": [],
+          "decision": "load"
+        },
+        "engine": {
+          "stoppedFor": [],
+          "recorded": [],
+          "sentToPerson": []
+        },
+        "rows": {
+          "bad": 12,
+          "caught": 12,
+          "missed": 0,
+          "good": 218,
+          "wronglyHeld": 0
+        }
+      },
+      {
+        "file": "birch-required-dropped.xlsx",
+        "variant": "required-dropped",
+        "expected": {
+          "risky": [
+            "required_missing"
+          ],
+          "safe": [],
+          "decision": "reject"
+        },
+        "engine": {
+          "stoppedFor": [
+            "required_missing"
+          ],
+          "recorded": [],
+          "sentToPerson": []
+        },
+        "rows": null
+      },
+      {
+        "file": "birch-unit-fils.xlsx",
+        "variant": "unit-fils",
+        "expected": {
+          "risky": [
+            "amount_scale"
+          ],
+          "safe": [],
+          "decision": "convert"
+        },
+        "engine": {
+          "stoppedFor": [
+            "amount_scale"
+          ],
+          "recorded": [],
+          "sentToPerson": []
+        },
+        "rows": {
+          "bad": 14,
+          "caught": 14,
+          "missed": 0,
+          "good": 233,
+          "wronglyHeld": 0
+        }
+      },
+      {
+        "file": "birch-date-swap.xlsx",
+        "variant": "date-swap",
+        "expected": {
+          "risky": [
+            "date_order"
+          ],
+          "safe": [],
+          "decision": "convert"
+        },
+        "engine": {
+          "stoppedFor": [
+            "date_order"
+          ],
+          "recorded": [],
+          "sentToPerson": []
+        },
+        "rows": {
+          "bad": 12,
+          "caught": 12,
+          "missed": 0,
+          "good": 238,
+          "wronglyHeld": 0
+        }
+      },
+      {
+        "file": "birch-payment-sign.xlsx",
+        "variant": "payment-sign",
+        "expected": {
+          "risky": [
+            "payment_sign"
+          ],
+          "safe": [],
+          "decision": "convert"
+        },
+        "engine": {
+          "stoppedFor": [
+            "payment_sign"
+          ],
+          "recorded": [],
+          "sentToPerson": []
+        },
+        "rows": {
+          "bad": 13,
+          "caught": 13,
+          "missed": 0,
+          "good": 233,
+          "wronglyHeld": 0
+        }
+      },
+      {
+        "file": "birch-row-drop.xlsx",
+        "variant": "row-drop",
+        "expected": {
+          "risky": [
+            "row_count_drop"
+          ],
+          "safe": [],
+          "decision": "accept"
+        },
+        "engine": {
+          "stoppedFor": [
+            "row_count_drop"
+          ],
+          "recorded": [],
+          "sentToPerson": []
+        },
+        "rows": {
+          "bad": 14,
+          "caught": 14,
+          "missed": 0,
+          "good": 57,
+          "wronglyHeld": 0
+        }
+      },
+      {
+        "file": "birch-outstanding-inflated.xlsx",
+        "variant": "outstanding-inflated",
+        "expected": {
+          "risky": [
+            "outstanding_jump"
+          ],
+          "safe": [],
+          "decision": "reject"
+        },
+        "engine": {
+          "stoppedFor": [
+            "outstanding_jump"
+          ],
+          "recorded": [],
+          "sentToPerson": []
+        },
+        "rows": null
+      },
+      {
+        "file": "cedar-clean.csv",
+        "variant": "clean",
+        "expected": {
+          "risky": [],
+          "safe": [],
+          "decision": "load"
+        },
+        "engine": {
+          "stoppedFor": [],
+          "recorded": [],
+          "sentToPerson": []
+        },
+        "rows": {
+          "bad": 13,
+          "caught": 13,
+          "missed": 0,
+          "good": 219,
+          "wronglyHeld": 0
+        }
+      },
+      {
+        "file": "cedar-reordered.csv",
+        "variant": "reordered",
+        "expected": {
+          "risky": [],
+          "safe": [
+            "columns_reordered"
+          ],
+          "decision": "load"
+        },
+        "engine": {
+          "stoppedFor": [],
+          "recorded": [
+            "columns_reordered"
+          ],
+          "sentToPerson": []
+        },
+        "rows": {
+          "bad": 12,
+          "caught": 12,
+          "missed": 0,
+          "good": 219,
+          "wronglyHeld": 0
+        }
+      },
+      {
+        "file": "cedar-renamed.csv",
+        "variant": "renamed",
+        "expected": {
+          "risky": [],
+          "safe": [
+            "header_renamed"
+          ],
+          "decision": "load"
+        },
+        "engine": {
+          "stoppedFor": [],
+          "recorded": [
+            "header_renamed",
+            "header_renamed"
+          ],
+          "sentToPerson": [
+            "Delinquency Days"
+          ]
+        },
+        "rows": {
+          "bad": 16,
+          "caught": 16,
+          "missed": 0,
+          "good": 228,
+          "wronglyHeld": 0
+        }
+      },
+      {
+        "file": "cedar-renamed-opaque.csv",
+        "variant": "renamed-opaque",
+        "expected": {
+          "risky": [],
+          "safe": [
+            "header_renamed"
+          ],
+          "decision": "load"
+        },
+        "engine": {
+          "stoppedFor": [],
+          "recorded": [
+            "header_renamed"
+          ],
+          "sentToPerson": []
+        },
+        "rows": {
+          "bad": 14,
+          "caught": 14,
+          "missed": 0,
+          "good": 212,
+          "wronglyHeld": 0
+        }
+      },
+      {
+        "file": "cedar-extra-column.csv",
+        "variant": "extra-column",
+        "expected": {
+          "risky": [],
+          "safe": [
+            "column_added"
+          ],
+          "decision": "load"
+        },
+        "engine": {
+          "stoppedFor": [],
+          "recorded": [
+            "column_added"
+          ],
+          "sentToPerson": []
+        },
+        "rows": {
+          "bad": 13,
+          "caught": 13,
+          "missed": 0,
+          "good": 206,
+          "wronglyHeld": 0
+        }
+      },
+      {
+        "file": "cedar-delimiter.csv",
+        "variant": "delimiter",
+        "expected": {
+          "risky": [],
+          "safe": [
+            "delimiter_changed"
+          ],
+          "decision": "load"
+        },
+        "engine": {
+          "stoppedFor": [],
+          "recorded": [
+            "delimiter_changed"
+          ],
+          "sentToPerson": []
+        },
+        "rows": {
+          "bad": 15,
+          "caught": 15,
+          "missed": 0,
+          "good": 219,
+          "wronglyHeld": 0
+        }
+      },
+      {
+        "file": "cedar-arabic-headers.csv",
+        "variant": "arabic-headers",
+        "expected": {
+          "risky": [],
+          "safe": [
+            "header_renamed"
+          ],
+          "decision": "load"
+        },
+        "engine": {
+          "stoppedFor": [],
+          "recorded": [
+            "header_renamed",
+            "header_renamed",
+            "header_renamed",
+            "header_renamed",
+            "header_renamed",
+            "header_renamed",
+            "header_renamed",
+            "header_renamed",
+            "header_renamed",
+            "header_renamed",
+            "header_renamed",
+            "header_renamed"
+          ],
+          "sentToPerson": []
+        },
+        "rows": {
+          "bad": 13,
+          "caught": 13,
+          "missed": 0,
+          "good": 223,
+          "wronglyHeld": 0
+        }
+      },
+      {
+        "file": "cedar-title-rows.csv",
+        "variant": "title-rows",
+        "expected": {
+          "risky": [],
+          "safe": [],
+          "decision": "load"
+        },
+        "engine": {
+          "stoppedFor": [],
+          "recorded": [],
+          "sentToPerson": []
+        },
+        "rows": {
+          "bad": 13,
+          "caught": 13,
+          "missed": 0,
+          "good": 214,
+          "wronglyHeld": 0
+        }
+      },
+      {
+        "file": "cedar-totals-row.csv",
+        "variant": "totals-row",
+        "expected": {
+          "risky": [],
+          "safe": [],
+          "decision": "load"
+        },
+        "engine": {
+          "stoppedFor": [],
+          "recorded": [],
+          "sentToPerson": []
+        },
+        "rows": {
+          "bad": 14,
+          "caught": 14,
+          "missed": 0,
+          "good": 208,
+          "wronglyHeld": 0
+        }
+      },
+      {
+        "file": "cedar-windows-1256.csv",
+        "variant": "windows-1256",
+        "expected": {
+          "risky": [],
+          "safe": [
+            "encoding_changed",
+            "header_renamed"
+          ],
+          "decision": "load"
+        },
+        "engine": {
+          "stoppedFor": [],
+          "recorded": [
+            "header_renamed",
+            "header_renamed",
+            "header_renamed",
+            "header_renamed",
+            "header_renamed",
+            "header_renamed",
+            "header_renamed",
+            "header_renamed",
+            "header_renamed",
+            "encoding_changed"
+          ],
+          "sentToPerson": [
+            "عدد أيام التأخر"
+          ]
+        },
+        "rows": {
+          "bad": 12,
+          "caught": 12,
+          "missed": 0,
+          "good": 226,
+          "wronglyHeld": 0
+        }
+      },
+      {
+        "file": "cedar-bom.csv",
+        "variant": "bom",
+        "expected": {
+          "risky": [],
+          "safe": [],
+          "decision": "load"
+        },
+        "engine": {
+          "stoppedFor": [],
+          "recorded": [],
+          "sentToPerson": []
+        },
+        "rows": {
+          "bad": 18,
+          "caught": 18,
+          "missed": 0,
+          "good": 208,
+          "wronglyHeld": 0
+        }
+      },
+      {
+        "file": "cedar-combo.csv",
+        "variant": "combo",
+        "expected": {
+          "risky": [],
+          "safe": [
+            "columns_reordered",
+            "header_renamed",
+            "column_added"
+          ],
+          "decision": "load"
+        },
+        "engine": {
+          "stoppedFor": [],
+          "recorded": [
+            "columns_reordered",
+            "header_renamed",
+            "header_renamed",
+            "column_added"
+          ],
+          "sentToPerson": [
+            "Days Late"
+          ]
+        },
+        "rows": {
+          "bad": 12,
+          "caught": 12,
+          "missed": 0,
+          "good": 212,
+          "wronglyHeld": 0
+        }
+      },
+      {
+        "file": "cedar-optional-dropped.csv",
+        "variant": "optional-dropped",
+        "expected": {
+          "risky": [],
+          "safe": [
+            "column_removed"
+          ],
+          "decision": "load"
+        },
+        "engine": {
+          "stoppedFor": [],
+          "recorded": [
+            "column_removed"
+          ],
+          "sentToPerson": []
+        },
+        "rows": {
+          "bad": 13,
+          "caught": 13,
+          "missed": 0,
+          "good": 208,
+          "wronglyHeld": 0
+        }
+      },
+      {
+        "file": "cedar-api-pages.json",
+        "variant": "api-pages",
+        "expected": {
+          "risky": [],
+          "safe": [
+            "file_type_changed"
+          ],
+          "decision": "load"
+        },
+        "engine": {
+          "stoppedFor": [],
+          "recorded": [
+            "header_renamed",
+            "header_renamed",
+            "header_renamed",
+            "header_renamed",
+            "header_renamed",
+            "header_renamed",
+            "header_renamed",
+            "header_renamed",
+            "header_renamed",
+            "header_renamed",
+            "header_renamed",
+            "header_renamed",
+            "file_type_changed"
+          ],
+          "sentToPerson": []
+        },
+        "rows": {
+          "bad": 13,
+          "caught": 13,
+          "missed": 0,
+          "good": 222,
+          "wronglyHeld": 0
+        }
+      },
+      {
+        "file": "cedar-dates-as-text.csv",
+        "variant": "dates-as-text",
+        "expected": {
+          "risky": [],
+          "safe": [],
+          "decision": "load"
+        },
+        "engine": {
+          "stoppedFor": [],
+          "recorded": [],
+          "sentToPerson": []
+        },
+        "rows": {
+          "bad": 15,
+          "caught": 15,
+          "missed": 0,
+          "good": 210,
+          "wronglyHeld": 0
+        }
+      },
+      {
+        "file": "cedar-required-dropped.csv",
+        "variant": "required-dropped",
+        "expected": {
+          "risky": [
+            "required_missing"
+          ],
+          "safe": [],
+          "decision": "reject"
+        },
+        "engine": {
+          "stoppedFor": [
+            "required_missing"
+          ],
+          "recorded": [],
+          "sentToPerson": []
+        },
+        "rows": null
+      },
+      {
+        "file": "cedar-unit-fils.csv",
+        "variant": "unit-fils",
+        "expected": {
+          "risky": [
+            "amount_scale"
+          ],
+          "safe": [],
+          "decision": "convert"
+        },
+        "engine": {
+          "stoppedFor": [
+            "amount_scale"
+          ],
+          "recorded": [],
+          "sentToPerson": []
+        },
+        "rows": {
+          "bad": 13,
+          "caught": 13,
+          "missed": 0,
+          "good": 212,
+          "wronglyHeld": 0
+        }
+      },
+      {
+        "file": "cedar-date-swap.csv",
+        "variant": "date-swap",
+        "expected": {
+          "risky": [
+            "date_order"
+          ],
+          "safe": [],
+          "decision": "convert"
+        },
+        "engine": {
+          "stoppedFor": [
+            "date_order"
+          ],
+          "recorded": [],
+          "sentToPerson": []
+        },
+        "rows": {
+          "bad": 15,
+          "caught": 15,
+          "missed": 0,
+          "good": 214,
+          "wronglyHeld": 0
+        }
+      },
+      {
+        "file": "cedar-payment-sign.csv",
+        "variant": "payment-sign",
+        "expected": {
+          "risky": [
+            "payment_sign"
+          ],
+          "safe": [],
+          "decision": "convert"
+        },
+        "engine": {
+          "stoppedFor": [
+            "payment_sign"
+          ],
+          "recorded": [],
+          "sentToPerson": []
+        },
+        "rows": {
+          "bad": 12,
+          "caught": 12,
+          "missed": 0,
+          "good": 214,
+          "wronglyHeld": 0
+        }
+      },
+      {
+        "file": "cedar-row-drop.csv",
+        "variant": "row-drop",
+        "expected": {
+          "risky": [
+            "row_count_drop"
+          ],
+          "safe": [],
+          "decision": "accept"
+        },
+        "engine": {
+          "stoppedFor": [
+            "row_count_drop"
+          ],
+          "recorded": [],
+          "sentToPerson": []
+        },
+        "rows": {
+          "bad": 14,
+          "caught": 14,
+          "missed": 0,
+          "good": 59,
+          "wronglyHeld": 0
+        }
+      },
+      {
+        "file": "cedar-outstanding-inflated.csv",
+        "variant": "outstanding-inflated",
+        "expected": {
+          "risky": [
+            "outstanding_jump"
+          ],
+          "safe": [],
+          "decision": "reject"
+        },
+        "engine": {
+          "stoppedFor": [
+            "outstanding_jump"
+          ],
+          "recorded": [],
+          "sentToPerson": []
+        },
+        "rows": null
+      }
+    ]
+  },
+  "heldOut": {
+    "seed": 77001,
+    "variants": 63,
+    "columns": {
+      "columns": 758,
+      "correct": 752,
+      "wrong": 0,
+      "toPerson": 6
+    },
+    "columnsWithNoHistory": {
+      "columns": 794,
+      "correct": 783,
+      "wrong": 0,
+      "toPerson": 11
+    },
+    "rows": {
+      "plantedBad": 762,
+      "caught": 762,
+      "missed": 0,
+      "goodRows": 15811,
+      "wronglyHeld": 0,
+      "duplicatesPlanted": 85,
+      "duplicatesCounted": 85,
+      "repairsPlanted": 497,
+      "repairsLoaded": 497
+    },
+    "changes": {
+      "riskyPlanted": 18,
+      "riskyStopped": 18,
+      "riskyStoppedForTheRightReason": 18,
+      "riskyMissed": 0,
+      "safePlanted": 45,
+      "safeLetThrough": 45,
+      "safeWronglyStopped": 0,
+      "safeChangesRecorded": 40,
+      "safeChangesExpected": 40
+    },
+    "misses": [],
+    "files": [
+      {
+        "file": "alder-clean.csv",
+        "variant": "clean",
+        "expected": {
+          "risky": [],
+          "safe": [],
+          "decision": "load"
+        },
+        "engine": {
+          "stoppedFor": [],
+          "recorded": [],
+          "sentToPerson": []
+        },
+        "rows": {
+          "bad": 13,
+          "caught": 13,
+          "missed": 0,
+          "good": 289,
+          "wronglyHeld": 0
+        }
+      },
+      {
+        "file": "alder-reordered.csv",
+        "variant": "reordered",
+        "expected": {
+          "risky": [],
+          "safe": [
+            "columns_reordered"
+          ],
+          "decision": "load"
+        },
+        "engine": {
+          "stoppedFor": [],
+          "recorded": [
+            "columns_reordered"
+          ],
+          "sentToPerson": []
+        },
+        "rows": {
+          "bad": 16,
+          "caught": 16,
+          "missed": 0,
+          "good": 283,
+          "wronglyHeld": 0
+        }
+      },
+      {
+        "file": "alder-renamed.csv",
+        "variant": "renamed",
+        "expected": {
+          "risky": [],
+          "safe": [
+            "header_renamed"
+          ],
+          "decision": "load"
+        },
+        "engine": {
+          "stoppedFor": [],
+          "recorded": [
+            "header_renamed",
+            "header_renamed"
+          ],
+          "sentToPerson": []
+        },
+        "rows": {
+          "bad": 14,
+          "caught": 14,
+          "missed": 0,
+          "good": 300,
+          "wronglyHeld": 0
+        }
+      },
+      {
+        "file": "alder-renamed-opaque.csv",
+        "variant": "renamed-opaque",
+        "expected": {
+          "risky": [],
+          "safe": [
+            "header_renamed"
+          ],
+          "decision": "load"
+        },
+        "engine": {
+          "stoppedFor": [],
+          "recorded": [
+            "header_renamed"
+          ],
+          "sentToPerson": []
+        },
+        "rows": {
+          "bad": 13,
+          "caught": 13,
+          "missed": 0,
+          "good": 291,
+          "wronglyHeld": 0
+        }
+      },
+      {
+        "file": "alder-extra-column.csv",
+        "variant": "extra-column",
+        "expected": {
+          "risky": [],
+          "safe": [
+            "column_added"
+          ],
+          "decision": "load"
+        },
+        "engine": {
+          "stoppedFor": [],
+          "recorded": [
+            "column_added",
+            "column_added"
+          ],
+          "sentToPerson": []
+        },
+        "rows": {
+          "bad": 13,
+          "caught": 13,
+          "missed": 0,
+          "good": 309,
+          "wronglyHeld": 0
+        }
+      },
+      {
+        "file": "alder-delimiter.csv",
+        "variant": "delimiter",
+        "expected": {
+          "risky": [],
+          "safe": [
+            "delimiter_changed"
+          ],
+          "decision": "load"
+        },
+        "engine": {
+          "stoppedFor": [],
+          "recorded": [
+            "delimiter_changed"
+          ],
+          "sentToPerson": []
+        },
+        "rows": {
+          "bad": 13,
+          "caught": 13,
+          "missed": 0,
+          "good": 323,
+          "wronglyHeld": 0
+        }
+      },
+      {
+        "file": "alder-arabic-headers.csv",
+        "variant": "arabic-headers",
+        "expected": {
+          "risky": [],
+          "safe": [
+            "header_renamed"
+          ],
+          "decision": "load"
+        },
+        "engine": {
+          "stoppedFor": [],
+          "recorded": [
+            "header_renamed",
+            "header_renamed",
+            "header_renamed",
+            "header_renamed",
+            "header_renamed",
+            "header_renamed",
+            "header_renamed",
+            "header_renamed",
+            "header_renamed",
+            "header_renamed",
+            "header_renamed",
+            "header_renamed"
+          ],
+          "sentToPerson": [
+            "عدد أيام التأخر"
+          ]
+        },
+        "rows": {
+          "bad": 14,
+          "caught": 14,
+          "missed": 0,
+          "good": 283,
+          "wronglyHeld": 0
+        }
+      },
+      {
+        "file": "alder-title-rows.csv",
+        "variant": "title-rows",
+        "expected": {
+          "risky": [],
+          "safe": [],
+          "decision": "load"
+        },
+        "engine": {
+          "stoppedFor": [],
+          "recorded": [],
+          "sentToPerson": []
+        },
+        "rows": {
+          "bad": 16,
+          "caught": 16,
+          "missed": 0,
+          "good": 284,
+          "wronglyHeld": 0
+        }
+      },
+      {
+        "file": "alder-totals-row.csv",
+        "variant": "totals-row",
+        "expected": {
+          "risky": [],
+          "safe": [],
+          "decision": "load"
+        },
+        "engine": {
+          "stoppedFor": [],
+          "recorded": [],
+          "sentToPerson": []
+        },
+        "rows": {
+          "bad": 17,
+          "caught": 17,
+          "missed": 0,
+          "good": 314,
+          "wronglyHeld": 0
+        }
+      },
+      {
+        "file": "alder-windows-1256.csv",
+        "variant": "windows-1256",
+        "expected": {
+          "risky": [],
+          "safe": [
+            "encoding_changed",
+            "header_renamed"
+          ],
+          "decision": "load"
+        },
+        "engine": {
+          "stoppedFor": [],
+          "recorded": [
+            "header_renamed",
+            "header_renamed",
+            "header_renamed",
+            "header_renamed",
+            "header_renamed",
+            "header_renamed",
+            "header_renamed",
+            "header_renamed",
+            "header_renamed",
+            "header_renamed",
+            "header_renamed",
+            "header_renamed",
+            "encoding_changed"
+          ],
+          "sentToPerson": [
+            "عدد أيام التأخر"
+          ]
+        },
+        "rows": {
+          "bad": 12,
+          "caught": 12,
+          "missed": 0,
+          "good": 307,
+          "wronglyHeld": 0
+        }
+      },
+      {
+        "file": "alder-bom.csv",
+        "variant": "bom",
+        "expected": {
+          "risky": [],
+          "safe": [],
+          "decision": "load"
+        },
+        "engine": {
+          "stoppedFor": [],
+          "recorded": [],
+          "sentToPerson": []
+        },
+        "rows": {
+          "bad": 16,
+          "caught": 16,
+          "missed": 0,
+          "good": 315,
+          "wronglyHeld": 0
+        }
+      },
+      {
+        "file": "alder-combo.csv",
+        "variant": "combo",
+        "expected": {
+          "risky": [],
+          "safe": [
+            "columns_reordered",
+            "header_renamed",
+            "column_added"
+          ],
+          "decision": "load"
+        },
+        "engine": {
+          "stoppedFor": [],
+          "recorded": [
+            "columns_reordered",
+            "header_renamed",
+            "header_renamed",
+            "column_added"
+          ],
+          "sentToPerson": []
+        },
+        "rows": {
+          "bad": 11,
+          "caught": 11,
+          "missed": 0,
+          "good": 319,
+          "wronglyHeld": 0
+        }
+      },
+      {
+        "file": "alder-optional-dropped.csv",
+        "variant": "optional-dropped",
+        "expected": {
+          "risky": [],
+          "safe": [
+            "column_removed"
+          ],
+          "decision": "load"
+        },
+        "engine": {
+          "stoppedFor": [],
+          "recorded": [
+            "column_removed"
+          ],
+          "sentToPerson": []
+        },
+        "rows": {
+          "bad": 11,
+          "caught": 11,
+          "missed": 0,
+          "good": 314,
+          "wronglyHeld": 0
+        }
+      },
+      {
+        "file": "alder-api-pages.json",
+        "variant": "api-pages",
+        "expected": {
+          "risky": [],
+          "safe": [
+            "file_type_changed"
+          ],
+          "decision": "load"
+        },
+        "engine": {
+          "stoppedFor": [],
+          "recorded": [
+            "header_renamed",
+            "header_renamed",
+            "header_renamed",
+            "header_renamed",
+            "header_renamed",
+            "header_renamed",
+            "file_type_changed"
+          ],
+          "sentToPerson": []
+        },
+        "rows": {
+          "bad": 12,
+          "caught": 12,
+          "missed": 0,
+          "good": 306,
+          "wronglyHeld": 0
+        }
+      },
+      {
+        "file": "alder-dates-as-text.csv",
+        "variant": "dates-as-text",
+        "expected": {
+          "risky": [],
+          "safe": [],
+          "decision": "load"
+        },
+        "engine": {
+          "stoppedFor": [],
+          "recorded": [],
+          "sentToPerson": []
+        },
+        "rows": {
+          "bad": 17,
+          "caught": 17,
+          "missed": 0,
+          "good": 305,
+          "wronglyHeld": 0
+        }
+      },
+      {
+        "file": "alder-required-dropped.csv",
+        "variant": "required-dropped",
+        "expected": {
+          "risky": [
+            "required_missing"
+          ],
+          "safe": [],
+          "decision": "reject"
+        },
+        "engine": {
+          "stoppedFor": [
+            "required_missing"
+          ],
+          "recorded": [],
+          "sentToPerson": []
+        },
+        "rows": null
+      },
+      {
+        "file": "alder-unit-fils.csv",
+        "variant": "unit-fils",
+        "expected": {
+          "risky": [
+            "amount_scale"
+          ],
+          "safe": [],
+          "decision": "convert"
+        },
+        "engine": {
+          "stoppedFor": [
+            "amount_scale"
+          ],
+          "recorded": [],
+          "sentToPerson": []
+        },
+        "rows": {
+          "bad": 14,
+          "caught": 14,
+          "missed": 0,
+          "good": 314,
+          "wronglyHeld": 0
+        }
+      },
+      {
+        "file": "alder-date-swap.csv",
+        "variant": "date-swap",
+        "expected": {
+          "risky": [
+            "date_order"
+          ],
+          "safe": [],
+          "decision": "convert"
+        },
+        "engine": {
+          "stoppedFor": [
+            "date_order"
+          ],
+          "recorded": [],
+          "sentToPerson": []
+        },
+        "rows": {
+          "bad": 14,
+          "caught": 14,
+          "missed": 0,
+          "good": 323,
+          "wronglyHeld": 0
+        }
+      },
+      {
+        "file": "alder-payment-sign.csv",
+        "variant": "payment-sign",
+        "expected": {
+          "risky": [
+            "payment_sign"
+          ],
+          "safe": [],
+          "decision": "convert"
+        },
+        "engine": {
+          "stoppedFor": [
+            "payment_sign"
+          ],
+          "recorded": [],
+          "sentToPerson": []
+        },
+        "rows": {
+          "bad": 15,
+          "caught": 15,
+          "missed": 0,
+          "good": 290,
+          "wronglyHeld": 0
+        }
+      },
+      {
+        "file": "alder-row-drop.csv",
+        "variant": "row-drop",
+        "expected": {
+          "risky": [
+            "row_count_drop"
+          ],
+          "safe": [],
+          "decision": "accept"
+        },
+        "engine": {
+          "stoppedFor": [
+            "row_count_drop"
+          ],
+          "recorded": [],
+          "sentToPerson": []
+        },
+        "rows": {
+          "bad": 11,
+          "caught": 11,
+          "missed": 0,
+          "good": 103,
+          "wronglyHeld": 0
+        }
+      },
+      {
+        "file": "alder-outstanding-inflated.csv",
+        "variant": "outstanding-inflated",
+        "expected": {
+          "risky": [
+            "outstanding_jump"
+          ],
+          "safe": [],
+          "decision": "reject"
+        },
+        "engine": {
+          "stoppedFor": [
+            "outstanding_jump"
+          ],
+          "recorded": [],
+          "sentToPerson": []
+        },
+        "rows": null
+      },
+      {
+        "file": "birch-clean.xlsx",
+        "variant": "clean",
+        "expected": {
+          "risky": [],
+          "safe": [],
+          "decision": "load"
+        },
+        "engine": {
+          "stoppedFor": [],
+          "recorded": [],
+          "sentToPerson": []
+        },
+        "rows": {
+          "bad": 11,
+          "caught": 11,
+          "missed": 0,
+          "good": 316,
+          "wronglyHeld": 0
+        }
+      },
+      {
+        "file": "birch-reordered.xlsx",
+        "variant": "reordered",
+        "expected": {
+          "risky": [],
+          "safe": [
+            "columns_reordered"
+          ],
+          "decision": "load"
+        },
+        "engine": {
+          "stoppedFor": [],
+          "recorded": [
+            "columns_reordered"
+          ],
+          "sentToPerson": []
+        },
+        "rows": {
+          "bad": 12,
+          "caught": 12,
+          "missed": 0,
+          "good": 312,
+          "wronglyHeld": 0
+        }
+      },
+      {
+        "file": "birch-renamed.xlsx",
+        "variant": "renamed",
+        "expected": {
+          "risky": [],
+          "safe": [
+            "header_renamed"
+          ],
+          "decision": "load"
+        },
+        "engine": {
+          "stoppedFor": [],
+          "recorded": [
+            "header_renamed",
+            "header_renamed"
+          ],
+          "sentToPerson": []
+        },
+        "rows": {
+          "bad": 13,
+          "caught": 13,
+          "missed": 0,
+          "good": 297,
+          "wronglyHeld": 0
+        }
+      },
+      {
+        "file": "birch-renamed-opaque.xlsx",
+        "variant": "renamed-opaque",
+        "expected": {
+          "risky": [],
+          "safe": [
+            "header_renamed"
+          ],
+          "decision": "load"
+        },
+        "engine": {
+          "stoppedFor": [],
+          "recorded": [
+            "header_renamed"
+          ],
+          "sentToPerson": []
+        },
+        "rows": {
+          "bad": 13,
+          "caught": 13,
+          "missed": 0,
+          "good": 304,
+          "wronglyHeld": 0
+        }
+      },
+      {
+        "file": "birch-extra-column.xlsx",
+        "variant": "extra-column",
+        "expected": {
+          "risky": [],
+          "safe": [
+            "column_added"
+          ],
+          "decision": "load"
+        },
+        "engine": {
+          "stoppedFor": [],
+          "recorded": [
+            "column_added"
+          ],
+          "sentToPerson": []
+        },
+        "rows": {
+          "bad": 11,
+          "caught": 11,
+          "missed": 0,
+          "good": 326,
+          "wronglyHeld": 0
+        }
+      },
+      {
+        "file": "birch-delimiter.csv",
+        "variant": "delimiter",
+        "expected": {
+          "risky": [],
+          "safe": [
+            "file_type_changed"
+          ],
+          "decision": "load"
+        },
+        "engine": {
+          "stoppedFor": [],
+          "recorded": [
+            "file_type_changed"
+          ],
+          "sentToPerson": []
+        },
+        "rows": {
+          "bad": 12,
+          "caught": 12,
+          "missed": 0,
+          "good": 300,
+          "wronglyHeld": 0
+        }
+      },
+      {
+        "file": "birch-arabic-headers.xlsx",
+        "variant": "arabic-headers",
+        "expected": {
+          "risky": [],
+          "safe": [
+            "header_renamed"
+          ],
+          "decision": "load"
+        },
+        "engine": {
+          "stoppedFor": [],
+          "recorded": [
+            "header_renamed",
+            "header_renamed",
+            "header_renamed",
+            "header_renamed",
+            "header_renamed",
+            "header_renamed",
+            "header_renamed",
+            "header_renamed",
+            "header_renamed",
+            "header_renamed",
+            "header_renamed",
+            "header_renamed"
+          ],
+          "sentToPerson": []
+        },
+        "rows": {
+          "bad": 16,
+          "caught": 16,
+          "missed": 0,
+          "good": 296,
+          "wronglyHeld": 0
+        }
+      },
+      {
+        "file": "birch-title-rows.xlsx",
+        "variant": "title-rows",
+        "expected": {
+          "risky": [],
+          "safe": [],
+          "decision": "load"
+        },
+        "engine": {
+          "stoppedFor": [],
+          "recorded": [],
+          "sentToPerson": []
+        },
+        "rows": {
+          "bad": 13,
+          "caught": 13,
+          "missed": 0,
+          "good": 305,
+          "wronglyHeld": 0
+        }
+      },
+      {
+        "file": "birch-totals-row.xlsx",
+        "variant": "totals-row",
+        "expected": {
+          "risky": [],
+          "safe": [],
+          "decision": "load"
+        },
+        "engine": {
+          "stoppedFor": [],
+          "recorded": [],
+          "sentToPerson": []
+        },
+        "rows": {
+          "bad": 14,
+          "caught": 14,
+          "missed": 0,
+          "good": 313,
+          "wronglyHeld": 0
+        }
+      },
+      {
+        "file": "birch-windows-1256.csv",
+        "variant": "windows-1256",
+        "expected": {
+          "risky": [],
+          "safe": [
+            "header_renamed",
+            "file_type_changed"
+          ],
+          "decision": "load"
+        },
+        "engine": {
+          "stoppedFor": [],
+          "recorded": [
+            "header_renamed",
+            "header_renamed",
+            "header_renamed",
+            "header_renamed",
+            "header_renamed",
+            "header_renamed",
+            "header_renamed",
+            "header_renamed",
+            "header_renamed",
+            "header_renamed",
+            "header_renamed",
+            "header_renamed",
+            "file_type_changed"
+          ],
+          "sentToPerson": [
+            "المبلغ المسدد"
+          ]
+        },
+        "rows": {
+          "bad": 10,
+          "caught": 10,
+          "missed": 0,
+          "good": 297,
+          "wronglyHeld": 0
+        }
+      },
+      {
+        "file": "birch-bom.csv",
+        "variant": "bom",
+        "expected": {
+          "risky": [],
+          "safe": [
+            "file_type_changed"
+          ],
+          "decision": "load"
+        },
+        "engine": {
+          "stoppedFor": [],
+          "recorded": [
+            "file_type_changed"
+          ],
+          "sentToPerson": []
+        },
+        "rows": {
+          "bad": 13,
+          "caught": 13,
+          "missed": 0,
+          "good": 320,
+          "wronglyHeld": 0
+        }
+      },
+      {
+        "file": "birch-combo.xlsx",
+        "variant": "combo",
+        "expected": {
+          "risky": [],
+          "safe": [
+            "columns_reordered",
+            "header_renamed",
+            "column_added"
+          ],
+          "decision": "load"
+        },
+        "engine": {
+          "stoppedFor": [],
+          "recorded": [
+            "columns_reordered",
+            "header_renamed",
+            "header_renamed",
+            "column_added"
+          ],
+          "sentToPerson": [
+            "Days Late"
+          ]
+        },
+        "rows": {
+          "bad": 11,
+          "caught": 11,
+          "missed": 0,
+          "good": 302,
+          "wronglyHeld": 0
+        }
+      },
+      {
+        "file": "birch-optional-dropped.xlsx",
+        "variant": "optional-dropped",
+        "expected": {
+          "risky": [],
+          "safe": [
+            "column_removed"
+          ],
+          "decision": "load"
+        },
+        "engine": {
+          "stoppedFor": [],
+          "recorded": [
+            "column_removed"
+          ],
+          "sentToPerson": []
+        },
+        "rows": {
+          "bad": 12,
+          "caught": 12,
+          "missed": 0,
+          "good": 302,
+          "wronglyHeld": 0
+        }
+      },
+      {
+        "file": "birch-api-pages.json",
+        "variant": "api-pages",
+        "expected": {
+          "risky": [],
+          "safe": [
+            "file_type_changed"
+          ],
+          "decision": "load"
+        },
+        "engine": {
+          "stoppedFor": [],
+          "recorded": [
+            "header_renamed",
+            "header_renamed",
+            "header_renamed",
+            "header_renamed",
+            "header_renamed",
+            "header_renamed",
+            "header_renamed",
+            "header_renamed",
+            "header_renamed",
+            "header_renamed",
+            "header_renamed",
+            "file_type_changed"
+          ],
+          "sentToPerson": []
+        },
+        "rows": {
+          "bad": 13,
+          "caught": 13,
+          "missed": 0,
+          "good": 309,
+          "wronglyHeld": 0
+        }
+      },
+      {
+        "file": "birch-dates-as-text.xlsx",
+        "variant": "dates-as-text",
+        "expected": {
+          "risky": [],
+          "safe": [],
+          "decision": "load"
+        },
+        "engine": {
+          "stoppedFor": [],
+          "recorded": [],
+          "sentToPerson": []
+        },
+        "rows": {
+          "bad": 14,
+          "caught": 14,
+          "missed": 0,
+          "good": 301,
+          "wronglyHeld": 0
+        }
+      },
+      {
+        "file": "birch-required-dropped.xlsx",
+        "variant": "required-dropped",
+        "expected": {
+          "risky": [
+            "required_missing"
+          ],
+          "safe": [],
+          "decision": "reject"
+        },
+        "engine": {
+          "stoppedFor": [
+            "required_missing"
+          ],
+          "recorded": [],
+          "sentToPerson": []
+        },
+        "rows": null
+      },
+      {
+        "file": "birch-unit-fils.xlsx",
+        "variant": "unit-fils",
+        "expected": {
+          "risky": [
+            "amount_scale"
+          ],
+          "safe": [],
+          "decision": "convert"
+        },
+        "engine": {
+          "stoppedFor": [
+            "amount_scale"
+          ],
+          "recorded": [],
+          "sentToPerson": []
+        },
+        "rows": {
+          "bad": 15,
+          "caught": 15,
+          "missed": 0,
+          "good": 316,
+          "wronglyHeld": 0
+        }
+      },
+      {
+        "file": "birch-date-swap.xlsx",
+        "variant": "date-swap",
+        "expected": {
+          "risky": [
+            "date_order"
+          ],
+          "safe": [],
+          "decision": "convert"
+        },
+        "engine": {
+          "stoppedFor": [
+            "date_order"
+          ],
+          "recorded": [],
+          "sentToPerson": []
+        },
+        "rows": {
+          "bad": 12,
+          "caught": 12,
+          "missed": 0,
+          "good": 308,
+          "wronglyHeld": 0
+        }
+      },
+      {
+        "file": "birch-payment-sign.xlsx",
+        "variant": "payment-sign",
+        "expected": {
+          "risky": [
+            "payment_sign"
+          ],
+          "safe": [],
+          "decision": "convert"
+        },
+        "engine": {
+          "stoppedFor": [
+            "payment_sign"
+          ],
+          "recorded": [],
+          "sentToPerson": []
+        },
+        "rows": {
+          "bad": 12,
+          "caught": 12,
+          "missed": 0,
+          "good": 303,
+          "wronglyHeld": 0
+        }
+      },
+      {
+        "file": "birch-row-drop.xlsx",
+        "variant": "row-drop",
+        "expected": {
+          "risky": [
+            "row_count_drop"
+          ],
+          "safe": [],
+          "decision": "accept"
+        },
+        "engine": {
+          "stoppedFor": [
+            "row_count_drop"
+          ],
+          "recorded": [],
+          "sentToPerson": [
+            "Amount Paid",
+            "Balance Due"
+          ]
+        },
+        "rows": {
+          "bad": 15,
+          "caught": 15,
+          "missed": 0,
+          "good": 106,
+          "wronglyHeld": 0
+        }
+      },
+      {
+        "file": "birch-outstanding-inflated.xlsx",
+        "variant": "outstanding-inflated",
+        "expected": {
+          "risky": [
+            "outstanding_jump"
+          ],
+          "safe": [],
+          "decision": "reject"
+        },
+        "engine": {
+          "stoppedFor": [
+            "outstanding_jump"
+          ],
+          "recorded": [],
+          "sentToPerson": []
+        },
+        "rows": null
+      },
+      {
+        "file": "cedar-clean.csv",
+        "variant": "clean",
+        "expected": {
+          "risky": [],
+          "safe": [],
+          "decision": "load"
+        },
+        "engine": {
+          "stoppedFor": [],
+          "recorded": [],
+          "sentToPerson": []
+        },
+        "rows": {
+          "bad": 11,
+          "caught": 11,
+          "missed": 0,
+          "good": 260,
+          "wronglyHeld": 0
+        }
+      },
+      {
+        "file": "cedar-reordered.csv",
+        "variant": "reordered",
+        "expected": {
+          "risky": [],
+          "safe": [
+            "columns_reordered"
+          ],
+          "decision": "load"
+        },
+        "engine": {
+          "stoppedFor": [],
+          "recorded": [
+            "columns_reordered"
+          ],
+          "sentToPerson": []
+        },
+        "rows": {
+          "bad": 14,
+          "caught": 14,
+          "missed": 0,
+          "good": 251,
+          "wronglyHeld": 0
+        }
+      },
+      {
+        "file": "cedar-renamed.csv",
+        "variant": "renamed",
+        "expected": {
+          "risky": [],
+          "safe": [
+            "header_renamed"
+          ],
+          "decision": "load"
+        },
+        "engine": {
+          "stoppedFor": [],
+          "recorded": [
+            "header_renamed",
+            "header_renamed",
+            "header_renamed"
+          ],
+          "sentToPerson": []
+        },
+        "rows": {
+          "bad": 13,
+          "caught": 13,
+          "missed": 0,
+          "good": 258,
+          "wronglyHeld": 0
+        }
+      },
+      {
+        "file": "cedar-renamed-opaque.csv",
+        "variant": "renamed-opaque",
+        "expected": {
+          "risky": [],
+          "safe": [
+            "header_renamed"
+          ],
+          "decision": "load"
+        },
+        "engine": {
+          "stoppedFor": [],
+          "recorded": [
+            "header_renamed"
+          ],
+          "sentToPerson": []
+        },
+        "rows": {
+          "bad": 14,
+          "caught": 14,
+          "missed": 0,
+          "good": 252,
+          "wronglyHeld": 0
+        }
+      },
+      {
+        "file": "cedar-extra-column.csv",
+        "variant": "extra-column",
+        "expected": {
+          "risky": [],
+          "safe": [
+            "column_added"
+          ],
+          "decision": "load"
+        },
+        "engine": {
+          "stoppedFor": [],
+          "recorded": [
+            "column_added",
+            "column_added"
+          ],
+          "sentToPerson": []
+        },
+        "rows": {
+          "bad": 14,
+          "caught": 14,
+          "missed": 0,
+          "good": 246,
+          "wronglyHeld": 0
+        }
+      },
+      {
+        "file": "cedar-delimiter.csv",
+        "variant": "delimiter",
+        "expected": {
+          "risky": [],
+          "safe": [
+            "delimiter_changed"
+          ],
+          "decision": "load"
+        },
+        "engine": {
+          "stoppedFor": [],
+          "recorded": [
+            "delimiter_changed"
+          ],
+          "sentToPerson": []
+        },
+        "rows": {
+          "bad": 13,
+          "caught": 13,
+          "missed": 0,
+          "good": 263,
+          "wronglyHeld": 0
+        }
+      },
+      {
+        "file": "cedar-arabic-headers.csv",
+        "variant": "arabic-headers",
+        "expected": {
+          "risky": [],
+          "safe": [
+            "header_renamed"
+          ],
+          "decision": "load"
+        },
+        "engine": {
+          "stoppedFor": [],
+          "recorded": [
+            "header_renamed",
+            "header_renamed",
+            "header_renamed",
+            "header_renamed",
+            "header_renamed",
+            "header_renamed",
+            "header_renamed",
+            "header_renamed",
+            "header_renamed",
+            "header_renamed",
+            "header_renamed",
+            "header_renamed"
+          ],
+          "sentToPerson": []
+        },
+        "rows": {
+          "bad": 15,
+          "caught": 15,
+          "missed": 0,
+          "good": 255,
+          "wronglyHeld": 0
+        }
+      },
+      {
+        "file": "cedar-title-rows.csv",
+        "variant": "title-rows",
+        "expected": {
+          "risky": [],
+          "safe": [],
+          "decision": "load"
+        },
+        "engine": {
+          "stoppedFor": [],
+          "recorded": [],
+          "sentToPerson": []
+        },
+        "rows": {
+          "bad": 14,
+          "caught": 14,
+          "missed": 0,
+          "good": 250,
+          "wronglyHeld": 0
+        }
+      },
+      {
+        "file": "cedar-totals-row.csv",
+        "variant": "totals-row",
+        "expected": {
+          "risky": [],
+          "safe": [],
+          "decision": "load"
+        },
+        "engine": {
+          "stoppedFor": [],
+          "recorded": [],
+          "sentToPerson": []
+        },
+        "rows": {
+          "bad": 13,
+          "caught": 13,
+          "missed": 0,
+          "good": 243,
+          "wronglyHeld": 0
+        }
+      },
+      {
+        "file": "cedar-windows-1256.csv",
+        "variant": "windows-1256",
+        "expected": {
+          "risky": [],
+          "safe": [
+            "encoding_changed",
+            "header_renamed"
+          ],
+          "decision": "load"
+        },
+        "engine": {
+          "stoppedFor": [],
+          "recorded": [
+            "header_renamed",
+            "header_renamed",
+            "header_renamed",
+            "header_renamed",
+            "header_renamed",
+            "header_renamed",
+            "encoding_changed"
+          ],
+          "sentToPerson": []
+        },
+        "rows": {
+          "bad": 12,
+          "caught": 12,
+          "missed": 0,
+          "good": 259,
+          "wronglyHeld": 0
+        }
+      },
+      {
+        "file": "cedar-bom.csv",
+        "variant": "bom",
+        "expected": {
+          "risky": [],
+          "safe": [],
+          "decision": "load"
+        },
+        "engine": {
+          "stoppedFor": [],
+          "recorded": [],
+          "sentToPerson": []
+        },
+        "rows": {
+          "bad": 15,
+          "caught": 15,
+          "missed": 0,
+          "good": 242,
+          "wronglyHeld": 0
+        }
+      },
+      {
+        "file": "cedar-combo.csv",
+        "variant": "combo",
+        "expected": {
+          "risky": [],
+          "safe": [
+            "columns_reordered",
+            "header_renamed",
+            "column_added"
+          ],
+          "decision": "load"
+        },
+        "engine": {
+          "stoppedFor": [],
+          "recorded": [
+            "columns_reordered",
+            "header_renamed",
+            "header_renamed",
+            "column_added"
+          ],
+          "sentToPerson": []
+        },
+        "rows": {
+          "bad": 14,
+          "caught": 14,
+          "missed": 0,
+          "good": 256,
+          "wronglyHeld": 0
+        }
+      },
+      {
+        "file": "cedar-optional-dropped.csv",
+        "variant": "optional-dropped",
+        "expected": {
+          "risky": [],
+          "safe": [
+            "column_removed"
+          ],
+          "decision": "load"
+        },
+        "engine": {
+          "stoppedFor": [],
+          "recorded": [
+            "column_removed"
+          ],
+          "sentToPerson": []
+        },
+        "rows": {
+          "bad": 14,
+          "caught": 14,
+          "missed": 0,
+          "good": 257,
+          "wronglyHeld": 0
+        }
+      },
+      {
+        "file": "cedar-api-pages.json",
+        "variant": "api-pages",
+        "expected": {
+          "risky": [],
+          "safe": [
+            "file_type_changed"
+          ],
+          "decision": "load"
+        },
+        "engine": {
+          "stoppedFor": [],
+          "recorded": [
+            "header_renamed",
+            "header_renamed",
+            "header_renamed",
+            "header_renamed",
+            "header_renamed",
+            "header_renamed",
+            "header_renamed",
+            "header_renamed",
+            "header_renamed",
+            "header_renamed",
+            "header_renamed",
+            "header_renamed",
+            "file_type_changed"
+          ],
+          "sentToPerson": []
+        },
+        "rows": {
+          "bad": 14,
+          "caught": 14,
+          "missed": 0,
+          "good": 252,
+          "wronglyHeld": 0
+        }
+      },
+      {
+        "file": "cedar-dates-as-text.csv",
+        "variant": "dates-as-text",
+        "expected": {
+          "risky": [],
+          "safe": [],
+          "decision": "load"
+        },
+        "engine": {
+          "stoppedFor": [],
+          "recorded": [],
+          "sentToPerson": []
+        },
+        "rows": {
+          "bad": 15,
+          "caught": 15,
+          "missed": 0,
+          "good": 242,
+          "wronglyHeld": 0
+        }
+      },
+      {
+        "file": "cedar-required-dropped.csv",
+        "variant": "required-dropped",
+        "expected": {
+          "risky": [
+            "required_missing"
+          ],
+          "safe": [],
+          "decision": "reject"
+        },
+        "engine": {
+          "stoppedFor": [
+            "required_missing"
+          ],
+          "recorded": [],
+          "sentToPerson": []
+        },
+        "rows": null
+      },
+      {
+        "file": "cedar-unit-fils.csv",
+        "variant": "unit-fils",
+        "expected": {
+          "risky": [
+            "amount_scale"
+          ],
+          "safe": [],
+          "decision": "convert"
+        },
+        "engine": {
+          "stoppedFor": [
+            "amount_scale"
+          ],
+          "recorded": [],
+          "sentToPerson": []
+        },
+        "rows": {
+          "bad": 14,
+          "caught": 14,
+          "missed": 0,
+          "good": 247,
+          "wronglyHeld": 0
+        }
+      },
+      {
+        "file": "cedar-date-swap.csv",
+        "variant": "date-swap",
+        "expected": {
+          "risky": [
+            "date_order"
+          ],
+          "safe": [],
+          "decision": "convert"
+        },
+        "engine": {
+          "stoppedFor": [
+            "date_order"
+          ],
+          "recorded": [],
+          "sentToPerson": []
+        },
+        "rows": {
+          "bad": 12,
+          "caught": 12,
+          "missed": 0,
+          "good": 244,
+          "wronglyHeld": 0
+        }
+      },
+      {
+        "file": "cedar-payment-sign.csv",
+        "variant": "payment-sign",
+        "expected": {
+          "risky": [
+            "payment_sign"
+          ],
+          "safe": [],
+          "decision": "convert"
+        },
+        "engine": {
+          "stoppedFor": [
+            "payment_sign"
+          ],
+          "recorded": [],
+          "sentToPerson": []
+        },
+        "rows": {
+          "bad": 14,
+          "caught": 14,
+          "missed": 0,
+          "good": 257,
+          "wronglyHeld": 0
+        }
+      },
+      {
+        "file": "cedar-row-drop.csv",
+        "variant": "row-drop",
+        "expected": {
+          "risky": [
+            "row_count_drop"
+          ],
+          "safe": [],
+          "decision": "accept"
+        },
+        "engine": {
+          "stoppedFor": [
+            "row_count_drop"
+          ],
+          "recorded": [],
+          "sentToPerson": []
+        },
+        "rows": {
+          "bad": 13,
+          "caught": 13,
+          "missed": 0,
+          "good": 72,
+          "wronglyHeld": 0
+        }
+      },
+      {
+        "file": "cedar-outstanding-inflated.csv",
+        "variant": "outstanding-inflated",
+        "expected": {
+          "risky": [
+            "outstanding_jump"
+          ],
+          "safe": [],
+          "decision": "reject"
+        },
+        "engine": {
+          "stoppedFor": [
+            "outstanding_jump"
+          ],
+          "recorded": [],
+          "sentToPerson": []
+        },
+        "rows": null
+      }
+    ]
+  },
+  "seconds": 5.4
+}
