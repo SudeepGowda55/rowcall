@@ -18,6 +18,6 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ len
       const pull = await startPull(db, { workspaceId: workspace.id, expiresAt: workspace.expiresAt, lenderSlug: lender, seed: seed ?? DEMO_SEED });
       return NextResponse.json({ pull: presentPull(pull) }, { status: 201 });
     },
-    { rateLimit: RATE_RULES.upload },
+    { rateLimit: RATE_RULES.pull },
   );
 }

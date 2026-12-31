@@ -2,9 +2,9 @@ import { ObjectId, type Db, type MongoClient } from "mongodb";
 import { NextResponse, type NextRequest } from "next/server";
 import { z } from "zod";
 import { getDb } from "../db/client.ts";
-import { hitRateLimit, type RateRule } from "../db/rate-limit.ts";
-import { resolveWorkspace, type Workspace } from "../db/workspace.ts";
-import { Conflict, Invalid, NotFound } from "../engine/errors.ts";
+import { hitRateLimit, RATE_RULES, type RateRule } from "../db/rate-limit.ts";
+import { createWorkspace, findWorkspace, type Workspace } from "../db/workspace.ts";
+import { Conflict, Invalid, NotFound, WorkspaceFull } from "../engine/errors.ts";
 import { FileRejected } from "../engine/read/types.ts";
 
 export const WORKSPACE_COOKIE = "rowcall_ws";
@@ -40,6 +40,7 @@ function errorResponse(error: unknown): NextResponse {
   if (error instanceof HttpError) return body(error.status, error.code, error.message, error.headers);
   if (error instanceof NotFound) return body(404, "not_found", error.message);
   if (error instanceof Conflict) return body(409, "conflict", error.message);
+  if (error instanceof WorkspaceFull) return body(409, "workspace_full", error.message);
   if (error instanceof Invalid) return body(422, "invalid", error.message);
   if (error instanceof FileRejected) return body(error.code === "too_large" ? 413 : 422, error.code, error.message);
   if (error instanceof z.ZodError) {
@@ -52,9 +53,20 @@ function errorResponse(error: unknown): NextResponse {
   return body(500, "server_error", "Something went wrong on our side.");
 }
 
+async function limit(db: Db, req: NextRequest, rule: RateRule, sentence: (minutes: number) => string): Promise<void> {
+  const limited = await hitRateLimit(db, clientIp(req), rule);
+  if (!limited.ok) {
+    throw new HttpError(429, "rate_limited", sentence(Math.max(1, Math.ceil(limited.retryAfterSeconds / 60))), {
+      "retry-after": String(limited.retryAfterSeconds),
+    });
+  }
+}
+
+const minutes = (n: number) => `${n} ${n === 1 ? "minute" : "minutes"}`;
+
 /**
- * Wraps a route: finds or creates the visitor's workspace from its httpOnly cookie, applies an optional
- * per-IP rate limit, and turns known errors into clean 4xx responses.
+ * Wraps a route: applies an optional per-IP rate limit, finds the visitor's workspace from its httpOnly
+ * cookie or makes a new one (new ones are rate-limited per IP too), and turns known errors into clean 4xx responses.
  */
 export async function handle(
   req: NextRequest,
@@ -64,14 +76,13 @@ export async function handle(
   try {
     const { db, client } = await getDb();
     if (options.rateLimit) {
-      const limited = await hitRateLimit(db, clientIp(req), options.rateLimit);
-      if (!limited.ok) {
-        throw new HttpError(429, "rate_limited", "Too many requests from this address; wait a little.", {
-          "retry-after": String(limited.retryAfterSeconds),
-        });
-      }
+      await limit(db, req, options.rateLimit, (n) => `Too many requests from this address; try again in ${minutes(n)}.`);
     }
-    const workspace = await resolveWorkspace(db, req.cookies.get(WORKSPACE_COOKIE)?.value);
+    let workspace = await findWorkspace(db, req.cookies.get(WORKSPACE_COOKIE)?.value);
+    if (!workspace) {
+      await limit(db, req, RATE_RULES.workspace, (n) => `Too many new workspaces from this address; try again in ${minutes(n)}.`);
+      workspace = await createWorkspace(db);
+    }
     const res = await fn({ req, db, client, workspace });
     if (workspace.created) {
       res.cookies.set(WORKSPACE_COOKIE, workspace.id, {

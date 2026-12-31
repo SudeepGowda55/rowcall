@@ -18,17 +18,19 @@ export interface Workspace {
   created: boolean;
 }
 
+/** Finds the visitor's workspace from its cookie value, or null when it is unknown, made up or expired. */
+export async function findWorkspace(db: Db, cookieValue: string | undefined, now = new Date()): Promise<Workspace | null> {
+  if (!isWorkspaceId(cookieValue)) return null;
+  const found = await collections(db).workspaces.findOne({ _id: cookieValue, expiresAt: { $gt: now } });
+  return found ? { id: found._id, expiresAt: found.expiresAt, created: false } : null;
+}
+
 /**
  * Finds the visitor's workspace, or makes a new one with the three synthetic lenders.
  * An unknown or expired id is never adopted: a fresh random id is issued instead.
  */
 export async function resolveWorkspace(db: Db, cookieValue: string | undefined, now = new Date()): Promise<Workspace> {
-  const c = collections(db);
-  if (isWorkspaceId(cookieValue)) {
-    const found = await c.workspaces.findOne({ _id: cookieValue, expiresAt: { $gt: now } });
-    if (found) return { id: found._id, expiresAt: found.expiresAt, created: false };
-  }
-  return createWorkspace(db, now);
+  return (await findWorkspace(db, cookieValue, now)) ?? createWorkspace(db, now);
 }
 
 export async function createWorkspace(db: Db, now = new Date()): Promise<Workspace> {

@@ -35,3 +35,11 @@ export class PlugPulled extends Error {
     this.name = "PlugPulled";
   }
 }
+
+/** Raised when a file would take a workspace past its limits. Maps to a 409 with the sentence. */
+export class WorkspaceFull extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = "WorkspaceFull";
+  }
+}

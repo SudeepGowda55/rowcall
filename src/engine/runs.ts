@@ -19,6 +19,7 @@ import {
 import type { AcceptedFormat } from "./drift.ts";
 import { Conflict, Invalid, NotFound } from "./errors.ts";
 import { FIELD_LABELS, REQUIRED_FIELDS, type Field } from "./fields.ts";
+import { assertRoomFor } from "./limits.ts";
 import { readFile } from "./read/index.ts";
 import { FileRejected, MAX_FILE_BYTES, type ReadResult } from "./read/types.ts";
 import type { FormatOptions } from "./rows.ts";
@@ -68,8 +69,9 @@ export interface IntakeInput {
 }
 
 /**
- * Takes in a file: checks the size, notices a file sent before, reads it, matches its columns and compares it
- * with the lender's last accepted format. Nothing is loaded yet. The same file sent twice returns the first run.
+ * Takes in a file: checks the size, notices a file sent before, checks the workspace has room, reads it,
+ * matches its columns and compares it with the lender's last accepted format. Nothing is loaded yet.
+ * The same file sent twice returns the first run.
  */
 export async function intakeFile(db: Db, input: IntakeInput): Promise<{ run: RunDoc; sameFile: boolean }> {
   if (input.bytes.byteLength > MAX_FILE_BYTES) throw new FileRejected("too_large", "The file is larger than 4 MB.");
@@ -84,7 +86,9 @@ export async function intakeFile(db: Db, input: IntakeInput): Promise<{ run: Run
   );
   if (earlier) return { run: earlier, sameFile: true };
 
+  await assertRoomFor(db, input.workspaceId, null);
   const read = await readFile(input.bytes);
+  await assertRoomFor(db, input.workspaceId, read.rows.length);
   const previous = await lastAccepted(db, input.workspaceId, lender._id);
   const analysis = analyze(read, previous);
 

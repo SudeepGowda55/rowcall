@@ -2,6 +2,7 @@ import { ObjectId, type Db } from "mongodb";
 import { collections, type PullDoc, type RunDoc } from "../db/collections.ts";
 import { pullPages, type FetchPage } from "./read/api.ts";
 import { Conflict, NotFound } from "./errors.ts";
+import { assertRoomFor } from "./limits.ts";
 import { findLender, intakeFile } from "./runs.ts";
 
 export async function startPull(
@@ -9,6 +10,8 @@ export async function startPull(
   input: { workspaceId: string; expiresAt: Date; lenderSlug: string; seed: number; now?: Date },
 ): Promise<PullDoc> {
   const lender = await findLender(db, input.workspaceId, input.lenderSlug);
+  // The pulled pages become a file at the end, so a full workspace is refused before any page is fetched.
+  await assertRoomFor(db, input.workspaceId, null);
   const now = input.now ?? new Date();
   const pull: PullDoc = {
     _id: new ObjectId(),
