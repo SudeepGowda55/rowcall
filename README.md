@@ -4,9 +4,13 @@ A lender sends a messy account file. Row Call loads it so that every row is acco
 
 **[Live site](https://rowcall.sudeepgowda.tech)** · **[The desk](https://rowcall.sudeepgowda.tech/desk)** · **[Proof](https://rowcall.sudeepgowda.tech/proof)** · **[How it works](https://rowcall.sudeepgowda.tech/how-it-works)**
 
+Before a collections platform can work on a lender's accounts, the lender's data has to get in. Every lender writes its files differently and changes them without saying so, imports die halfway, and a balance that is wrong by one digit becomes a wrong call to a real person. Row Call takes that file and either accounts for every row and every fils, or says exactly what is missing.
+
 <!-- video -->
 
 > Unofficial demo by Sudeep B D. Not affiliated with ClearGrid.
+>
+> It is built around what ClearGrid's public job post for a data backend engineer describes: bringing in new lenders' data, absorbing format changes, resuming interrupted runs, and reconciling the result. It uses none of ClearGrid's data, code or design.
 >
 > All data is synthetic: Lender Alder, Lender Birch and Lender Cedar are made up, phones use +971 50 000 xxxx and national IDs start with 000.
 
@@ -161,9 +165,16 @@ data/          eval.json and crash.json
 
 ## Roadmap
 
-- Pull files from a lender's SFTP drop on a schedule, through the same intake.
-- Write closed runs to a Postgres or BigQuery sink for reporting.
-- Tune the pacing and lease lengths against a hosted replica set.
+How this would grow inside a collections platform:
+
+- **New lenders without new code:** settle a lender's columns once on the desk, then let its files flow in by schedule from SFTP or its API, through the same intake.
+- **A gate before outreach:** only accounts from a closed run (every row and every fils accounted for) become available to contact, so nobody is called about a wrong balance.
+- **Alerts:** tell the operations team when a lender's file is late, stopped by a risky change, or holding back more rows than usual.
+- **Reporting:** write closed runs to a Postgres or BigQuery sink.
+
+## Built by
+
+Sudeep B D, software engineer in Bengaluru. At Elocity Technologies I build the payment, webhook, reconciliation and refund paths of a multi-tenant EV charging platform (TypeScript, Postgres, Kafka). [sudeepgowda.tech](https://www.sudeepgowda.tech) · [LinkedIn](https://www.linkedin.com/in/sudeepgowda)
 
 ## Licence
 

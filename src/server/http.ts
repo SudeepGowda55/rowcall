@@ -74,7 +74,10 @@ export async function handle(
   options: { rateLimit?: RateRule } = {},
 ): Promise<NextResponse> {
   try {
-    const { db, client } = await getDb();
+    const { db, client } = await getDb().catch((error: unknown) => {
+      console.error("rowcall database error:", error instanceof Error ? `${error.name}: ${error.message}` : "unknown error");
+      throw new HttpError(503, "database_unreachable", "The database cannot be reached right now. Please try again in a minute.", { "retry-after": "60" });
+    });
     if (options.rateLimit) {
       await limit(db, req, options.rateLimit, (n) => `Too many requests from this address; try again in ${minutes(n)}.`);
     }

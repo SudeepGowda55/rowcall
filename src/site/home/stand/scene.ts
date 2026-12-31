@@ -68,8 +68,9 @@ function roundedRect(w: number, h: number, r: number): THREE.Shape {
 
 /** One seat: a bevelled, slightly bent back and a pan, merged so 8,000 of them are a single draw call. */
 function seatGeometry(): THREE.BufferGeometry {
-  const extrude = { depth: 0.045, bevelEnabled: true, bevelThickness: 0.018, bevelSize: 0.016, bevelSegments: 2, curveSegments: 6 };
-  // Smooth normals across the bevels so the plastic reads as moulded, not faceted.
+  const extrude = { depth: 0.045, bevelEnabled: true, bevelThickness: 0.018, bevelSize: 0.016, bevelSegments: 1, curveSegments: 3 };
+  // Few segments (192 triangles a seat, 1.5 million for the stand); smooth normals across the bevels keep the plastic
+  // looking moulded, not faceted.
   const smooth = (g: THREE.BufferGeometry) => {
     g.deleteAttribute("normal");
     g.deleteAttribute("uv");

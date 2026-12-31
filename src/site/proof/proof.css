@@ -123,6 +123,19 @@
   .proof-section {
     padding: 20px 18px;
   }
+  .proof-table {
+    font-size: 13px;
+  }
+  .proof-table td {
+    white-space: normal;
+  }
+  .proof-table th,
+  .proof-table td {
+    padding-right: 8px;
+  }
+  .proof-table tbody th {
+    width: 42%;
+  }
 }
 .proof-section ul {
   padding-left: 20px;
