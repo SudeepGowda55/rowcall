@@ -1,0 +1,277 @@
+/* Home: the 3D stand pinned behind the hero and the scroll story, then sections over the mosaic. */
+.stage {
+  position: relative;
+}
+.stage-sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  margin-bottom: -100vh;
+  margin-bottom: -100svh;
+  overflow: hidden;
+  background: #120a26;
+}
+.stand-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 900ms ease;
+}
+.stage[data-state="ready"] .stand-canvas {
+  opacity: 1;
+}
+.stage-flat {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(120% 80% at 50% 30%, #3b1d5e 0%, #1a1033 55%, #120a26 100%);
+  transition: opacity 900ms ease;
+}
+.stage[data-state="ready"] .stage-flat {
+  opacity: 0;
+}
+.stage[data-state="flat"] .stage-sticky {
+  background: transparent;
+}
+.stage[data-state="flat"] .stage-flat {
+  display: none;
+}
+
+.sim-label {
+  position: absolute;
+  right: 16px;
+  top: 76px;
+  margin: 0;
+  max-width: 340px;
+  padding: 10px 14px;
+  font-size: 13.5px;
+  line-height: 1.4;
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  transition: opacity 400ms ease;
+}
+.stage:not([data-state="ready"]) .sim-label {
+  opacity: 0;
+}
+.sim-dot {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  margin-top: 4px;
+  border-radius: 50%;
+  background: var(--pink);
+  box-shadow: 0 0 0 3px rgba(255, 61, 139, 0.25);
+}
+
+.hero {
+  position: relative;
+  z-index: 2;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-start;
+  padding: 0 16px 28px;
+  max-width: 1272px;
+  margin: 0 auto;
+}
+.hero-card {
+  max-width: 560px;
+  padding: 22px 24px 22px;
+}
+.hero-h {
+  font-size: clamp(30px, 4.2vw, 50px);
+  margin-bottom: 10px;
+}
+/* With the stand running, the cards spell the headline; the text stays for screen readers and as a fallback. */
+.js .stage:not([data-state="flat"]) .hero-h {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+.hero-lede {
+  margin: 0 0 16px;
+  font-size: 18px;
+}
+.hero-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.scroll-hint {
+  margin: 12px 0 0;
+  padding: 6px 12px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.chapters {
+  position: relative;
+  z-index: 2;
+}
+.chapter {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  max-width: 1272px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+.chapter-card {
+  max-width: 440px;
+  padding: 22px 24px;
+}
+.chapter-h {
+  font-size: clamp(24px, 2.6vw, 32px);
+  margin-bottom: 10px;
+}
+.chapter-card p {
+  margin: 0;
+}
+
+@media (max-width: 760px) {
+  .sim-label {
+    left: 8px;
+    right: 8px;
+    top: 66px;
+    max-width: none;
+    font-size: 12.5px;
+    padding: 8px 10px;
+  }
+  .hero {
+    padding: 0 10px 16px;
+  }
+  .hero-card {
+    padding: 16px 16px;
+  }
+  .hero-lede {
+    font-size: 15.5px;
+    margin-bottom: 12px;
+  }
+  .hero-actions .btn-big {
+    min-height: 46px;
+    padding: 10px 16px;
+    font-size: 16px;
+  }
+  .scroll-hint {
+    display: none;
+  }
+  .chapter {
+    align-items: flex-end;
+    padding: 0 10px 18px;
+  }
+  .chapter-card {
+    padding: 16px;
+  }
+  .chapter-card p {
+    font-size: 15.5px;
+  }
+}
+
+/* Sections over the mosaic */
+.home-section {
+  position: relative;
+  z-index: 1;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 72px 16px 0;
+}
+.section-head {
+  padding: 22px 24px;
+  max-width: 760px;
+  margin-bottom: 18px;
+}
+.section-head h2 {
+  font-size: clamp(28px, 3.4vw, 42px);
+  margin-bottom: 8px;
+}
+.section-head p {
+  margin: 0;
+}
+.does,
+.figures {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+.figures {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+@media (max-width: 1000px) {
+  .does,
+  .figures {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 600px) {
+  .does,
+  .figures {
+    grid-template-columns: 1fr;
+  }
+}
+.does-card {
+  padding: 18px 20px;
+}
+.does-card h3 {
+  font-size: 20px;
+  margin-bottom: 6px;
+}
+.does-card p {
+  margin: 0;
+  color: var(--ink-soft);
+}
+.figure {
+  padding: 18px 20px;
+  display: grid;
+  gap: 6px;
+  align-content: start;
+}
+.figure-n {
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 1.1;
+}
+.limits {
+  margin-top: 16px;
+  padding: 18px 22px;
+  max-width: 900px;
+}
+.limits h3 {
+  font-size: 20px;
+  margin-bottom: 6px;
+}
+.limits ul {
+  margin: 0 0 10px;
+  padding-left: 20px;
+}
+.home-cta {
+  padding-bottom: 24px;
+}
+.cta-card {
+  padding: 26px 28px;
+  max-width: 720px;
+}
+.cta-card h2 {
+  font-size: clamp(28px, 3.4vw, 42px);
+  margin-bottom: 10px;
+}
+.cta-card p {
+  margin: 0 0 16px;
+}
+code.mono {
+  font-size: 0.92em;
+  background: var(--paper-2);
+  padding: 0 4px;
+  border-radius: 2px;
+}
