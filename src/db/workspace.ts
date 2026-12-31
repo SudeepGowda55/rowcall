@@ -1,13 +1,15 @@
 import { randomBytes } from "node:crypto";
 import { ObjectId, type Db } from "mongodb";
+import { z } from "zod";
 import { LENDERS } from "../samples/accounts.ts";
 import { collections, type LenderDoc } from "./collections.ts";
 
 export const WORKSPACE_TTL_MS = 24 * 60 * 60 * 1000;
-const WORKSPACE_ID = /^[A-Za-z0-9_-]{32}$/;
+/** 24 random bytes, base64url: exactly 32 characters. */
+const workspaceIdSchema = z.string().regex(/^[A-Za-z0-9_-]{32}$/);
 
 export function isWorkspaceId(value: unknown): value is string {
-  return typeof value === "string" && WORKSPACE_ID.test(value);
+  return workspaceIdSchema.safeParse(value).success;
 }
 
 export interface Workspace {

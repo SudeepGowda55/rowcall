@@ -243,7 +243,7 @@ async function stage(ctx: Ctx, run: RunDoc, started: number): Promise<{ run: Run
     }
     await ctx.input.hook?.("staging-chunk-written", { runId: run._id, token: ctx.token, checkpoint: start });
     run = await fencedUpdate(ctx, run, { status: "staging" }, {
-      $set: { stagedRows: start + docs.length, "lease.expiresAt": new Date(ctx.now() + ctx.input.leaseMs), updatedAt: new Date(ctx.now()) },
+      $set: { stagedRows: start + docs.length, lease: { owner: ctx.input.workerId, expiresAt: new Date(ctx.now() + ctx.input.leaseMs) }, updatedAt: new Date(ctx.now()) },
     });
     if (start + docs.length < read.rows.length && ctx.now() - started > ctx.input.budgetMs) return { run, complete: false };
   }
@@ -257,7 +257,7 @@ async function stage(ctx: Ctx, run: RunDoc, started: number): Promise<{ run: Run
       checkpoint: 0,
       fileTotal: fileTotal(read, run),
       "timings.loadStartedAt": new Date(ctx.now()),
-      "lease.expiresAt": new Date(ctx.now() + ctx.input.leaseMs),
+      lease: { owner: ctx.input.workerId, expiresAt: new Date(ctx.now() + ctx.input.leaseMs) },
       updatedAt: new Date(ctx.now()),
     },
   });
@@ -439,7 +439,7 @@ async function processBatch(ctx: Ctx, run: RunDoc, batchNumber: number): Promise
           $set: {
             checkpoint: to,
             status: done ? "reconciling" : "loading",
-            "lease.expiresAt": new Date(ctx.now() + ctx.input.leaseMs),
+            lease: { owner: ctx.input.workerId, expiresAt: new Date(ctx.now() + ctx.input.leaseMs) },
             updatedAt: at,
           },
           $inc: {
@@ -532,7 +532,7 @@ export async function fixHeldRow(
         );
       } else if (diff.outcome === "updated") {
         const res = await c.accounts.updateOne(
-          { _id: stored!._id, version: stored!.version },
+          { _id: stored!._id, workspaceId: run.workspaceId, version: stored!.version },
           { $set: { ...diff.after, version: stored!.version + 1, lastRunId: run._id, lastRunAt: run.createdAt, updatedAt: at } },
           { session },
         );
