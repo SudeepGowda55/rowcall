@@ -183,6 +183,23 @@ export function matchColumns(
     return { ...base, field: null, decision: "extra" as const, score: round(chosen.score), because: "no field fits well, so it is kept aside" };
   });
 
+  // A required field with no column: offer the best column that was set aside, rather than give up.
+  for (const field of REQUIRED_FIELDS) {
+    if (columns.some((c) => c.field === field)) continue;
+    let best: { col: number; score: number } | null = null;
+    columns.forEach((c, col) => {
+      if (c.decision !== "extra" || profiles[col]!.nonEmpty === 0) return;
+      const score = scores[col]!.get(field)?.score ?? 0;
+      if (score >= 0.15 && (!best || score > best.score)) best = { col, score };
+    });
+    const found = best as { col: number; score: number } | null;
+    if (found) {
+      const c = columns[found.col]!;
+      const candidates = [{ field, score: round(found.score) }, ...c.candidates.filter((x) => x.field !== field)].slice(0, 3);
+      columns[found.col] = { ...c, field, decision: "person", score: round(found.score), candidates, because: `nothing else fits ${FIELD_LABELS[field].toLowerCase()}, which is required` };
+    }
+  }
+
   const matched = new Set(columns.filter((c) => c.field).map((c) => c.field!));
   const missingRequired = REQUIRED_FIELDS.filter((f) => !matched.has(f));
   return { columns, moneyRoles, missingRequired };
