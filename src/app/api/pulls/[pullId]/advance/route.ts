@@ -5,6 +5,7 @@ import { RATE_RULES } from "@/db/rate-limit.ts";
 import { advancePull } from "@/engine/pull.ts";
 import { mockLenderPage } from "@/samples/mock-lender.ts";
 import type { LenderSlug } from "@/samples/accounts.ts";
+import { SAMPLE_PACING } from "@/samples/pacing.ts";
 import { handle, HttpError, jsonBody, parseId } from "@/server/http.ts";
 import { presentPull } from "@/server/present.ts";
 import { runView } from "@/server/views.ts";
@@ -40,7 +41,7 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ pul
         budgetMs: input.budgetMs,
         fetchPage,
         lenderSlug: lender.slug,
-        batchSize: 50,
+        batchSize: SAMPLE_PACING.batchSize,
       });
       return NextResponse.json({ pull: presentPull(result.pull), run: result.run ? await runView(ctx, result.run._id) : null });
     },
