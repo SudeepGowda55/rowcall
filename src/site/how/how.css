@@ -1,0 +1,80 @@
+.pipeline {
+  margin: 14px 0 0;
+}
+.pipeline-canvas {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.pipeline-canvas canvas {
+  width: 100%;
+}
+.pipeline figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px 18px;
+  margin-top: 10px;
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+.pipeline-key {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.sw {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border: 1px solid var(--ink);
+  margin-left: 8px;
+}
+.sw:first-child {
+  margin-left: 0;
+}
+.sw-raw {
+  background: linear-gradient(135deg, var(--pink) 0 25%, var(--tangerine) 25% 50%, var(--sunflower) 50% 75%, var(--jade) 75%);
+}
+.sw-white {
+  background: #fff;
+}
+.sw-blue {
+  background: var(--held);
+}
+.pipeline-note {
+  font-family: var(--font-mono-stack);
+  font-variation-settings: "MONO" 1;
+  font-size: 13.5px;
+  color: var(--ink);
+  min-height: 1.4em;
+}
+.how-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+@media (max-width: 760px) {
+  .how-steps {
+    grid-template-columns: 1fr;
+  }
+}
+.how-step {
+  padding: 22px 24px;
+}
+.how-step h2 {
+  font-size: 24px;
+  margin-bottom: 4px;
+}
+.how-where {
+  color: var(--ink-faint);
+  font-size: 13.5px;
+  margin: 0 0 8px;
+}
+.how-step p:last-child {
+  margin: 0;
+}
