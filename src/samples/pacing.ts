@@ -6,7 +6,7 @@
  */
 export const SAMPLE_PACING = {
   /** Rows per batch. Each batch is one MongoDB transaction and one step of the counted wave. */
-  batchSize: 50,
+  batchSize: 4,
   /**
    * How long the desk lets each POST /api/runs/:id/advance call work before it returns, in milliseconds.
    * Shorter means more frequent progress on the page and more calls; the advance rate limit must allow it.
