@@ -189,7 +189,7 @@ export function compareWithPrevious(previous: AcceptedFormat | null, current: Cu
         kind: "amount_scale",
         risky: true,
         sentence: `Amounts are about ${Math.round(ratio)} times larger than last time, as if they were sent in fils instead of dirhams.`,
-        examples: curP.examples.amount ? [...ex, { label: "Example cell", before: "", after: curP.examples.amount }] : ex,
+        examples: curP.examples.amount ? [...ex, { label: "Example cell", before: prevP.examples.amount ?? "", after: curP.examples.amount }] : ex,
         actions: canConvert ? ["convert", "accept", "reject"] : ["accept", "reject"],
         reading: canConvert ? { amountUnit: "fils" } : {},
       });

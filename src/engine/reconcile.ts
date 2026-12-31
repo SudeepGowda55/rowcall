@@ -115,14 +115,14 @@ function correctionClause(money: ReconcileResult["money"]): string {
 
 function sentence(rows: ReconcileResult["rows"], money: ReconcileResult["money"], addsUp: boolean): string {
   if (addsUp) {
-    return `All ${rows.inFile} rows are accounted for and the ${formatFils(money.fileTotal)} total matches to the fils${correctionClause(money)}.`;
+    return `All ${rows.inFile.toLocaleString("en-US")} rows are accounted for and the ${formatFils(money.fileTotal)} total matches to the fils${correctionClause(money)}.`;
   }
   const parts: string[] = [];
   if (rows.difference !== 0) {
     parts.push(`${Math.abs(rows.difference)} ${Math.abs(rows.difference) === 1 ? "row is" : "rows are"} ${rows.difference > 0 ? "missing" : "counted twice"}`);
   }
   if (money.difference !== 0) {
-    const why = money.heldWithoutAmount > 0 ? `; ${money.heldWithoutAmount} held-back ${money.heldWithoutAmount === 1 ? "row has" : "rows have"} no readable amount` : "";
+    const why = money.heldWithoutAmount > 0 ? `; ${money.heldWithoutAmount} held-back ${money.heldWithoutAmount === 1 ? "row has" : "rows have"} no readable amount, and fixing ${money.heldWithoutAmount === 1 ? "it" : "them"} checks the totals again` : "";
     parts.push(`the money is ${formatFils(Math.abs(money.difference))} ${money.difference > 0 ? "short" : "over"} against the file's ${money.source === "rows" ? "own rows" : "stated total"}${why}`);
   }
   if (rows.staged !== rows.inFile) parts.push(`${rows.staged} of ${rows.inFile} rows were staged`);
