@@ -1,14 +1,18 @@
 import { readSheet } from "read-excel-file/node";
 import { FileRejected, MAX_ROWS, type RawRow } from "./types.ts";
+import { checkedWorkbook } from "./zip.ts";
 
 /**
  * Reads the first sheet. Numbers come back exactly as written in the file (never through a float),
- * and date cells become YYYY-MM-DD.
+ * and date cells become YYYY-MM-DD. The zip is checked first, so a small file that unpacks huge is refused
+ * before the reader sees it.
  */
 export async function readXlsx(bytes: Uint8Array): Promise<RawRow[]> {
+  const workbook = checkedWorkbook(bytes);
   let data: Array<Array<string | boolean | Date | null>>;
   try {
-    data = (await readSheet(Buffer.from(bytes), { parseNumber: (s: string) => s })) as Array<
+    const input = Buffer.from(workbook.buffer, workbook.byteOffset, workbook.byteLength);
+    data = (await readSheet(input, { parseNumber: (s: string) => s })) as Array<
       Array<string | boolean | Date | null>
     >;
   } catch {
