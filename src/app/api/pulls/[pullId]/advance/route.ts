@@ -23,6 +23,7 @@ const body = z
 /**
  * Pull more pages from the lender's mock API. Failed pages are retried with backoff; when the budget runs out
  * the pull pauses and the next call resumes from the last good page. When all pages are in, they become a run.
+ * `requests` lists every page request this call made and the status it got back.
  */
 export async function POST(req: NextRequest, { params }: { params: Promise<{ pullId: string }> }) {
   return handle(
@@ -34,7 +35,13 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ pul
       if (!pull) throw new HttpError(404, "not_found", "No such pull.");
       const lender = (await collections(ctx.db).lenders.findOne({ workspaceId: ctx.workspace.id, _id: pull.lenderId }))!;
       // The mock lender lives inside this app, so it is called in-process with the same answers its HTTP route gives.
-      const fetchPage = async (page: number) => mockLenderPage(lender.slug as LenderSlug, { page, seed: pull.seed, flaky: input.flaky });
+      // Each answer is noted so the desk can show the real 429s and 500s this call met; no page data is kept here.
+      const requests: Array<{ page: number; status: number; retryAfter: string | null }> = [];
+      const fetchPage = async (page: number) => {
+        const res = mockLenderPage(lender.slug as LenderSlug, { page, seed: pull.seed, flaky: input.flaky });
+        requests.push({ page, status: res.status, retryAfter: res.retryAfter });
+        return res;
+      };
       const result = await advancePull(ctx.db, {
         workspaceId: ctx.workspace.id,
         pullId,
@@ -43,7 +50,7 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ pul
         lenderSlug: lender.slug,
         batchSize: SAMPLE_PACING.batchSize,
       });
-      return NextResponse.json({ pull: presentPull(result.pull), run: result.run ? await runView(ctx, result.run._id) : null });
+      return NextResponse.json({ pull: presentPull(result.pull), requests, run: result.run ? await runView(ctx, result.run._id) : null });
     },
     { rateLimit: RATE_RULES.advance },
   );

@@ -94,6 +94,8 @@ export function presentRun(run: RunDoc, lender: Pick<LenderDoc, "slug" | "name">
 export function presentOutcome(o: OutcomeDoc) {
   return {
     rowNumber: o.rowNumber,
+    /** Position in the file's data rows, from 0; the desk's seat map draws one seat per position. */
+    seq: o.seq,
     outcome: o.outcome,
     accountRef: o.accountRef,
     outstanding: money(o.amountFils),
