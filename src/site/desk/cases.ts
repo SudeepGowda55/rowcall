@@ -23,7 +23,7 @@ export const BASE_SAMPLE = "first-file";
 export const MAIN_CASE: DeskCase = {
   id: "big",
   title: "Load the big file",
-  blurb: "Lender Alder's first file: about four thousand accounts, in batches small enough to pull the plug halfway.",
+  blurb: "Lender Alder's first file: about six hundred accounts, in batches small enough to pull the plug halfway.",
   lender: "alder",
   sample: "big-file",
   needsBase: false,
