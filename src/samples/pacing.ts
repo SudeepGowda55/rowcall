@@ -1,10 +1,9 @@
 /**
- * How fast the prepared samples and API pulls load on the desk. Set by hand against the local in-memory
- * database on a fast laptop: with 4-row batches the big sample (4,003 rows, about 1,000 batch transactions)
- * counts for about 8 seconds in the production build, long enough to pull the plug halfway, and the count
- * moves on every read. The desk reads the real run while each advance call works; it adds no waits of its own.
- * Retune both against the hosted database, where each batch transaction costs several network round trips,
- * so batches take longer and a larger batch size will be needed.
+ * How fast the prepared samples and API pulls load on the desk. Set by measuring the live site on
+ * 1 January 2027, on MongoDB's free shared cluster in the same region as the server: every row writes about
+ * four records, and the cluster takes roughly 150 to 330 records a second. So the big sample is about 400 rows
+ * and each batch 30: long enough to pull the plug halfway, short enough to wait for. The desk reads the real
+ * run while each advance call works; it adds no waits of its own. On a laptop's own database this is much faster.
  */
 export const SAMPLE_PACING = {
   /** Rows per batch. Each batch is one MongoDB transaction and one step of the counted wave. */

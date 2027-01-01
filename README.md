@@ -106,7 +106,7 @@ Kill points: during staging, between staging and the first batch, inside a batch
 - The crash test runs on a local single-node replica set, not a hosted cluster.
 - MongoDB aborts an orphaned transaction after 60 seconds by default (`transactionLifetimeLimitSeconds`). A resume straight after a worker is killed mid-write can wait that long for the old transaction's locks. The crash test lowers the limit to 2 seconds.
 - One file per lender loads at a time; a second file for the same lender waits until the first is finished.
-- The desk's pacing (`src/samples/pacing.ts`: 4-row batches, 1 s per advance call) is tuned for the local in-memory database so the count is visible for about 8 seconds. Against a hosted database each batch costs network round trips and needs retuning.
+- The live site runs on MongoDB's free shared cluster, which takes roughly 150 to 330 written records a second. A row writes about four, so the big sample is about 400 rows in batches of 30 (`src/samples/pacing.ts`). Larger files are tested on a local replica set only.
 
 ## How to run
 

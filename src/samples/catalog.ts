@@ -14,7 +14,7 @@ export interface SampleInfo {
 
 export const SAMPLES: readonly SampleInfo[] = [
   { id: "first-file", title: "First file", description: "The lender's usual file, with a few bad rows in it. Load this first.", variant: "base" },
-  { id: "big-file", title: "Big first file", description: "Six hundred accounts, slow enough to pull the plug halfway.", variant: "base", count: 600 },
+  { id: "big-file", title: "Big first file", description: "Four hundred accounts, slow enough to pull the plug halfway.", variant: "base", count: 400 },
   { id: "next-month", title: "Next month", description: "Same format, a month later.", variant: "clean" },
   { id: "renamed-columns", title: "Renamed columns", description: "Two or three headers renamed.", variant: "renamed" },
   { id: "meaningless-header", title: "Meaningless header", description: "One header replaced by a name that says nothing.", variant: "renamed-opaque" },
